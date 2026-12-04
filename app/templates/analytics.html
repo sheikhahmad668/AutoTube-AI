@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head"><div><h1>YouTube Analytics</h1><p>Real metrics from the YouTube Analytics API for your connected channel. Nothing here is simulated.</p></div>
+  <div class="row"><div class="seg" id="range"><button data-d="7">7 days</button><button data-d="28" class="on">28 days</button><button data-d="90">90 days</button><button data-d="custom">Custom</button></div>
+    <span id="customRange" class="row hidden"><input type="date" id="cs" style="width:auto"><input type="date" id="ce" style="width:auto"><button class="btn btn-sm" id="applyRange">Apply</button></span>
+    <button class="btn" id="refresh"><i data-lucide="refresh-cw"></i>Refresh</button></div></div>
+<div id="metaBar" class="mb"></div>
+<div id="body"></div>
+{% endblock %}

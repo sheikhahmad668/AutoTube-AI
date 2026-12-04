@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head"><div><h1>Smart Scheduler</h1><p>See every scheduled publication and queued upload. Times are stored in UTC and shown in your time zone.</p></div>
+  <div class="row"><select id="tz" style="width:auto"></select><a class="btn btn-primary" href="/publish"><i data-lucide="calendar-plus"></i>Schedule a Short</a></div></div>
+<div class="split">
+  <div class="card"><div class="card-head"><div class="row"><button class="btn btn-icon btn-sm" id="prev"><i data-lucide="chevron-left"></i></button><h2 id="month" style="min-width:170px;text-align:center"></h2><button class="btn btn-icon btn-sm" id="next"><i data-lucide="chevron-right"></i></button><button class="btn btn-sm" id="today">Today</button></div>
+    <div class="row small"><span class="badge b-accent">Scheduled on YouTube</span><span class="badge b-warn">Queued in ELEX</span><span class="badge b-success">Published</span></div></div>
+    <div class="cal" id="cal"></div></div>
+  <div class="col" style="gap:18px">
+    <div class="card"><div class="card-head"><h2><i data-lucide="clock-4"></i>Best Time to Post</h2><button class="btn btn-sm" id="bestBtn"><i data-lucide="sparkles"></i>Analyze</button></div><div id="best"><p class="muted small">Analyzes your channel's public uploads (views/day by publish time). Costs a few API quota units.</p></div></div>
+    <div class="card"><div class="card-head"><h2><i data-lucide="list-ordered"></i>Upcoming</h2></div><div id="upcoming" class="list"></div></div>
+  </div>
+</div>
+{% endblock %}

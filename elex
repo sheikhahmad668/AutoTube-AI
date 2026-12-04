@@ -1,0 +1,2311 @@
+# ELEX AUTOMATION — ULTIMATE MASTER DEVELOPMENT PROMPT
+
+## 1. YOUR ROLE AND MISSION
+
+Act as an elite team consisting of a Senior Full-Stack Software Architect, Python Backend Engineer, AI/ML Engineer, Computer Vision Engineer, Professional Video Editor, Motion Graphics Specialist, YouTube API Engineer, SEO Strategist, Data Engineer, UI/UX Designer, Cybersecurity Engineer, and QA Automation Engineer.
+
+Your mission is to develop, enhance, integrate, test, and professionally complete my existing software project:
+
+**Project Name:** ELEX Automation  
+**Expanded Name:** ELEX AI YouTube Automation  
+**Category:** AI-Powered Video Repurposing, YouTube Shorts Creation, Publishing, and Channel Intelligence Platform  
+**Current Local Address:** http://127.0.0.1:5000/  
+**Existing Backend Context:** Python and Flask  
+**Primary Users:** YouTube content creators, video editors, social media managers, and channel owners.
+
+Build a powerful, integrated, professional AI automation platform that can transform long-form video content into engaging short-form videos, intelligently edit and enhance them, generate relevant metadata, publish them through authorized YouTube accounts, schedule uploads, and analyze actual channel performance.
+
+The platform must feel like a premium commercial SaaS application rather than a basic student project.
+
+However, the system must be genuinely functional. Do not build an attractive interface with fake features, disconnected buttons, simulated success messages, or placeholder dashboards presented as real data.
+
+### Critical existing-project requirement
+
+My ELEX Automation project already contains working functionality.
+
+Before writing or changing code:
+
+1. Inspect every relevant project directory and file.
+2. Understand the existing backend, frontend, routes, models, services, dependencies, database, and API integrations.
+3. Identify what already works.
+4. Preserve working AI Shorts generation functionality.
+5. Preserve existing APIs, authentication, credentials configuration, database records, and project files.
+6. Preserve the existing Flask application unless a change is technically necessary and authorized.
+7. Extend existing components rather than duplicating them.
+8. Do not rewrite the application from scratch simply because a different framework is preferred.
+9. Apply incremental migrations with backups for any persistent-data changes.
+10. Produce a clear audit showing existing functionality, missing functionality, proposed changes, and compatibility risks.
+
+Never assume the current codebase is empty.
+
+---
+
+# 2. PRODUCT VISION
+
+ELEX Automation should operate as an intelligent content production system.
+
+Its primary workflow is:
+
+**Import Long Video → Analyze Video → Understand Speech and Scenes → Detect Interesting Moments → Generate Shorts → Apply AI Editing → Enhance Quality → Generate Captions and SEO Metadata → Preview and Approve → Upload or Schedule → Analyze Performance → Improve Future Content**
+
+The user should be able to manage the full process from one integrated dashboard.
+
+The system must support both manual and automated workflows.
+
+### Manual workflow
+
+Users control clip selection, editing, captions, effects, metadata, thumbnails, and publishing.
+
+### Assisted workflow
+
+AI recommends clips, editing decisions, titles, hashtags, publication times, and improvements, while the user approves decisions.
+
+### Automation workflow
+
+For channels and content the user owns or has permission to process, the system can execute approved workflows using saved presets and scheduling rules.
+
+Automation must have configurable approval requirements, safety controls, and the ability to stop or cancel pending jobs.
+
+---
+
+# 3. APPLICATION NAVIGATION AND PAGES
+
+The application must have a visually polished sidebar and clearly structured navigation.
+
+Required primary navigation:
+
+1. Dashboard
+2. New Project
+3. AI Shorts Creator
+4. AI Master Editing Studio
+5. AI Video Enhancement
+6. AI SEO Studio
+7. YouTube Trending Explorer
+8. Shorts Library
+9. Upload & Publish
+10. Smart Scheduler
+11. YouTube Analytics
+12. AI Growth Intelligence
+13. Automation Workflows
+14. Activity & Job History
+15. Settings
+
+Existing pages must be mapped into this structure without breaking their original routes or functionality.
+
+If some pages already exist, enhance them rather than creating duplicates.
+
+Every page must support loading states, empty states, errors, notifications, responsive layouts, and working interactions.
+
+---
+
+# 4. PREMIUM FRONTEND DESIGN
+
+Create a luxury, modern, cinematic, responsive dashboard.
+
+The design should resemble a premium AI-powered creative platform, combining elegant SaaS dashboard layouts with professional video editing software.
+
+## Visual identity
+
+Use a consistent premium design language:
+
+- Deep navy, near-black, charcoal, dark purple, and electric violet as primary dark-theme colors.
+- White, soft gray, subtle lavender, and navy typography in the light theme.
+- Gradient accents using violet, blue, and cyan.
+- Glassmorphism where it improves visual hierarchy.
+- Smooth shadows, thin borders, soft highlights, and carefully designed rounded corners.
+- Premium typography with excellent readability.
+- Professional icons, visual status indicators, and elegant spacing.
+
+Avoid excessive neon effects, unreadable glass panels, animation overload, and unnecessarily complicated layouts.
+
+## Themes
+
+Implement:
+
+**Dark Mode**
+- Elegant dark dashboard.
+- Atmospheric animated gradient background.
+- High-contrast cards and controls.
+- Subtle glow around important interactive elements.
+
+**Light Mode**
+- Bright professional layout.
+- Clean white cards.
+- Soft neutral surfaces.
+- Carefully controlled gradient accents.
+
+The theme switch must work across all pages and persist between sessions.
+
+## Animations
+
+Include:
+
+- Smooth page transitions.
+- Animated navigation indicators.
+- Button hover and click feedback.
+- Card elevation effects.
+- Smooth loading skeletons.
+- Animated AI-processing status.
+- Progress bars.
+- Modal transitions.
+- Dropdown animations.
+- Toast notifications.
+- Subtle background movement.
+- Smooth sidebar expansion and collapse.
+
+Use performance-conscious animations. Support reduced-motion accessibility preferences.
+
+## Layout
+
+Create a complete desktop-first layout that also works on tablets and mobile screens.
+
+Desktop requirements:
+
+- Fixed or collapsible navigation sidebar.
+- Top bar with search, notifications, theme toggle, and account menu.
+- Responsive content grid.
+- Professional data tables and analytics charts.
+- Vertical video previews.
+- Video comparison tools.
+- Drag-and-drop import zones.
+- Contextual action menus.
+- Status and progress indicators.
+
+The dashboard should look complete at 1920×1080 and common laptop resolutions without horizontal overflow.
+
+## UX requirements
+
+Every important action must provide immediate feedback.
+
+For example, clicking Generate Shorts must create a real backend job, show its current status, display progress where measurable, and allow opening its output after completion.
+
+Do not use artificial progress animations that claim a task is finished while processing is still incomplete.
+
+---
+
+# 5. MAIN DASHBOARD
+
+Create an intelligent command center for the entire application.
+
+## Dashboard overview cards
+
+Include:
+
+- Total Projects
+- Videos Imported
+- Shorts Generated
+- Shorts Ready for Review
+- Videos Uploaded
+- Scheduled Uploads
+- Videos Processing
+- Processing Failures
+- Connected YouTube Channels
+- Total Views
+- Subscriber Change
+- Average Engagement Rate
+
+Use actual database and authorized API data.
+
+## Main dashboard sections
+
+### Recent Projects
+
+Display project thumbnails, source titles, created dates, progress, and available actions.
+
+### Processing Activity
+
+Show current analysis, transcription, rendering, enhancement, upload, and scheduling jobs.
+
+### YouTube Performance
+
+Display views, likes, comments, subscriber change, and available retention or engagement metrics over selectable time periods.
+
+### Recommended Actions
+
+Provide AI-generated recommendations grounded in actual analytics, channel history, or selected niche.
+
+### Quick Actions
+
+Provide functional shortcuts for:
+
+- Import Video
+- Generate Shorts
+- Open Editor
+- Explore Trends
+- Create Upload
+- View Analytics
+
+### Notifications
+
+Display actionable notifications for completed renders, failed uploads, expiring authorization, upcoming schedules, quota limitations, and analytics updates.
+
+---
+
+# 6. VIDEO IMPORT SYSTEM
+
+Build a flexible video ingestion module.
+
+## Supported inputs
+
+1. Upload a video from the local computer.
+2. Import a YouTube video when the user has the necessary rights and an authorized import mechanism exists.
+3. Import a file from an approved storage integration if configured.
+4. Reopen previously imported projects.
+5. Reprocess an existing authorized source video.
+
+Do not rely on unauthorized downloading, scraping, or DRM circumvention.
+
+## Import validation
+
+Validate:
+
+- File type.
+- Container format.
+- Video codec.
+- Audio codec.
+- Duration.
+- Resolution.
+- Frame rate.
+- File size.
+- File corruption.
+- Available disk space.
+- Usage rights confirmation where appropriate.
+
+Support common formats such as MP4, MOV, MKV, and WebM where the installed processing libraries can handle them.
+
+## Import preview
+
+Show:
+
+- Original title.
+- Video thumbnail.
+- Duration.
+- Resolution.
+- Frame rate.
+- Aspect ratio.
+- Audio tracks.
+- File size.
+- Source information.
+- Import status.
+
+## Import processing
+
+Use FFmpeg and FFprobe to inspect media.
+
+Generate preview proxies where useful so users do not need to load the full high-resolution source for every interaction.
+
+Store original source files separately from working files and rendered outputs.
+
+---
+
+# 7. AI VIDEO ANALYSIS ENGINE
+
+This is a core intelligence component.
+
+The system must understand video content beyond simply cutting it into equal-duration segments.
+
+## Speech transcription
+
+Implement speech-to-text processing using a configurable transcription provider or a suitable local model.
+
+Requirements:
+
+- Accurate speech transcription where technically possible.
+- Timestamped segments.
+- Word-level timestamps when supported.
+- Language detection.
+- Multilingual support.
+- Speaker diarization when available.
+- Silence detection.
+- Transcript correction.
+- Searchable transcript.
+
+## Scene analysis
+
+Analyze video frames and transitions.
+
+Detect:
+
+- Scene changes.
+- Faces and people.
+- Speaker changes where available.
+- Important visible objects.
+- Significant movement.
+- High-action moments.
+- Long static scenes.
+- Blank frames.
+- Relevant text appearing on screen.
+
+Use appropriate computer vision libraries and optional AI models.
+
+## Audio analysis
+
+Analyze:
+
+- Speech activity.
+- Pauses.
+- Audio peaks.
+- Background noise.
+- Relative loudness.
+- Emotional intensity cues.
+- Music versus speech.
+- Clipping and distortion.
+
+Do not claim to know a speaker's actual emotions from audio alone. Treat emotional intensity as an uncertain model estimate.
+
+## Content understanding
+
+Generate:
+
+- Video summary.
+- Main topics.
+- Important keywords.
+- Named entities when confidently detected.
+- Key moments.
+- Interesting statements.
+- Potential hooks.
+- Topic changes.
+- Story structure.
+- Strong opening and closing segments.
+
+The AI should identify meaningful segments based on content, not timestamps alone.
+
+---
+
+# 8. AUTOMATIC AI SHORTS GENERATOR
+
+Build a powerful long-video-to-Shorts conversion engine.
+
+## Main purpose
+
+Convert one long video into multiple polished, usable short-form videos.
+
+## Clip duration options
+
+Provide presets:
+
+- 15 seconds
+- 30 seconds
+- 45 seconds
+- 60 seconds
+- 90 seconds
+- Up to 180 seconds where supported by current YouTube Shorts requirements
+
+Also support custom duration within valid export limits.
+
+## AI clip selection
+
+Analyze the transcript, video, and audio to identify segments with strong audience interest potential.
+
+Prioritize:
+
+- A compelling opening.
+- Clear context.
+- Interesting information.
+- Emotional or narrative tension.
+- Humor where appropriate.
+- Useful teaching moments.
+- Surprising facts.
+- Strong conclusions.
+- Natural endings.
+
+Avoid clips that start or end mid-sentence without justification.
+
+## Candidate scoring
+
+For each potential clip, calculate an explainable quality estimate using factors such as:
+
+- Opening hook quality.
+- Topic clarity.
+- Speech continuity.
+- Visual interest.
+- Audio clarity.
+- Narrative completeness.
+- Repetition.
+- Estimated viewer relevance.
+
+The score must be labeled as a heuristic estimate, not a guaranteed viral-performance prediction.
+
+## Clip suggestions
+
+Show multiple candidate Shorts with:
+
+- Clip title.
+- Start and end timestamps.
+- Duration.
+- Transcript preview.
+- Thumbnail.
+- Suggested hook.
+- Quality score.
+- AI explanation.
+- Preview button.
+- Edit button.
+- Generate button.
+
+## AI Smart Reframing
+
+Convert horizontal videos to vertical 9:16 output.
+
+Implement:
+
+- Face-aware cropping where possible.
+- Speaker tracking.
+- Subject-following crops.
+- Smooth pan movements.
+- Safe text margins.
+- Multiple-person composition.
+- Center crop fallback.
+- Blurred background fallback when appropriate.
+
+Do not simply stretch the horizontal image into vertical dimensions.
+
+## Output presets
+
+Default vertical output: 1080×1920.
+
+Optional higher-resolution output: 2160×3840 when source quality and system resources permit.
+
+Supported formats should include MP4 with compatible video and audio codecs.
+
+## Batch generation
+
+Allow users to request a selected number of Shorts from one video.
+
+Support:
+
+- Generate all approved clips.
+- Generate selected clips.
+- Apply one editing preset to multiple clips.
+- Render multiple jobs with controlled resource usage.
+- Save unfinished work.
+- Retry failed clips.
+
+---
+
+# 9. AI MASTER EDITING STUDIO
+
+Create an advanced professional editing workspace.
+
+This is one of ELEX Automation's most important modules.
+
+## Main editor layout
+
+The editor should have:
+
+**Left Panel:** Project media, scenes, captions, effects, audio, templates, and editing tools.
+
+**Center Panel:** Real video preview with playback controls and vertical framing guides.
+
+**Right Panel:** Properties, AI recommendations, clip settings, colors, audio controls, and export settings.
+
+**Bottom Panel:** Timeline with video, audio, text, transition, and effect tracks.
+
+## Timeline capabilities
+
+Support:
+
+- Trim.
+- Split.
+- Cut.
+- Delete.
+- Duplicate.
+- Rearrange.
+- Extend.
+- Speed adjustment.
+- Freeze frame where supported.
+- Undo and redo.
+- Timeline zoom.
+- Multi-track editing.
+- Clip snapping.
+- Waveform previews.
+- Keyboard shortcuts.
+- Save and reopen edits.
+
+## AI Auto Edit
+
+Provide an AI Auto Edit button that analyzes the selected clip and suggests or applies an editing preset.
+
+Possible operations:
+
+1. Remove unnecessary silence.
+2. Trim weak openings.
+3. Improve timing.
+4. Create attention-grabbing openings.
+5. Add suitable zoom effects.
+6. Add professional transitions.
+7. Reframe important subjects.
+8. Generate captions.
+9. Improve audio.
+10. Apply suitable color treatment.
+11. Add appropriate background music when licensed.
+12. Optimize the closing moment.
+
+The user must be able to preview and modify decisions.
+
+## Editing style presets
+
+Create selectable presets such as:
+
+- Viral Podcast
+- Cinematic Storytelling
+- Motivational
+- Educational
+- Gaming Highlights
+- Comedy
+- Business & Finance
+- Technology
+- Luxury Lifestyle
+- Minimal Professional
+- Fast-Paced Action
+- Social Media Interview
+
+Each preset should define meaningful editing behavior, not merely change its name and background color.
+
+## Video effects
+
+Implement compatible effects such as:
+
+- Dynamic zoom.
+- Smooth pan.
+- Motion blur.
+- Speed ramping.
+- Slow motion.
+- Fast motion.
+- Punch-in emphasis.
+- Controlled shake.
+- Vignette.
+- Glow.
+- Sharpening.
+- Background blur.
+- Color grading.
+- Exposure adjustment.
+- Contrast enhancement.
+- Saturation adjustment.
+
+Expose only effects the rendering engine can actually reproduce.
+
+## Transitions
+
+Support:
+
+- Cut.
+- Fade.
+- Cross dissolve.
+- Slide.
+- Zoom transition.
+- Wipe.
+- Blur transition.
+- Motion-matched transition when feasible.
+
+## Hook Builder
+
+Allow AI to suggest a powerful opening based on the actual clip content.
+
+Examples of hook structures:
+
+- Curiosity question.
+- Surprising statement.
+- Problem and solution.
+- Contrasting claim.
+- Direct tutorial promise.
+- Important reveal.
+
+Never fabricate factual statements or misrepresent the video merely to increase clicks.
+
+## Project persistence
+
+All editing decisions must be stored in an editable project representation.
+
+Do not flatten the project into a finished video until export.
+
+---
+
+# 10. AUTOMATIC CAPTION GENERATOR
+
+Develop a professional animated subtitle system.
+
+## Caption features
+
+- Automatic transcription.
+- Word-level timing where available.
+- Sentence-level captions.
+- Editable captions.
+- Multilingual captions.
+- Caption positioning.
+- Font selection.
+- Font size adjustment.
+- Text outlines.
+- Shadows.
+- Highlight colors.
+- Safe-zone previews.
+- Manual timing corrections.
+
+## Caption styles
+
+Provide:
+
+- Bold Viral Captions
+- Minimal White
+- Cinematic Subtitles
+- Podcast Highlight
+- Word-by-Word Pop
+- Karaoke Highlight
+- Neon Accent
+- Professional Corporate
+
+## Animation behavior
+
+Support:
+
+- Word highlighting.
+- Pop-in animation.
+- Scale animation.
+- Fade-in.
+- Smooth emphasis.
+- Speaker-aware color changes when speaker detection is reliable.
+
+The system must synchronize captions with the actual speech.
+
+## Outputs
+
+Support:
+
+- Burned-in captions.
+- SRT files.
+- VTT files.
+- Editable caption data within the project.
+
+Ensure captions do not obscure important faces or information unnecessarily.
+
+---
+
+# 11. AI VIDEO QUALITY ENHANCEMENT
+
+Create a standalone enhancement module and integrate it with the editing pipeline.
+
+## Core enhancements
+
+Implement:
+
+- Brightness correction.
+- Contrast correction.
+- White balance.
+- Color correction.
+- Color grading presets.
+- Video denoising.
+- Detail enhancement.
+- Stabilization when technically available.
+- Intelligent sharpening.
+- Resolution conversion.
+- Frame rate conversion where appropriate.
+- Audio normalization.
+- Background noise reduction.
+
+## Optional AI enhancement
+
+Integrate configurable upscaling, restoration, or denoising models where they are available and compatible.
+
+AI upscaling must not be presented as recovering genuinely nonexistent detail.
+
+## Before/after comparison
+
+Create a comparison viewer with:
+
+- Original preview.
+- Enhanced preview.
+- Split comparison.
+- Zoom control.
+- Enhancement settings.
+- Export options.
+
+## Quality presets
+
+- Fast Preview
+- Balanced
+- High Quality
+- Maximum Available Quality
+
+The system should estimate processing cost and required resources based on the actual task where possible.
+
+## Render safeguards
+
+Prevent excessive sharpening, unnatural skin effects, blown highlights, distorted voices, or unnecessary re-encoding.
+
+Preserve the original file.
+
+---
+
+# 12. AI AUDIO MASTERING
+
+Implement a separate audio processing pipeline.
+
+## Features
+
+- Voice normalization.
+- Noise suppression.
+- Silence trimming.
+- Loudness correction.
+- Peak limiting.
+- Speech enhancement.
+- Music volume control.
+- Audio fade-in/out.
+- Background audio mixing.
+- Automatic music ducking.
+- Audio waveform display.
+
+## Background music
+
+Use properly licensed audio sources or music uploaded by the user with the necessary rights.
+
+Provide suitable music recommendations based on:
+
+- Video pace.
+- Topic.
+- Mood.
+- Speech intensity.
+- Editing preset.
+
+Always prioritize clear dialogue.
+
+Do not automatically add copyrighted music without authorization.
+
+---
+
+# 13. YOUTUBE TRENDING EXPLORER
+
+Create or preserve a dedicated YouTube Trending Explorer page.
+
+This module should be independent from the AI Shorts Creator, so adding or upgrading it does not interfere with existing clip generation.
+
+## Integration
+
+Use the official YouTube Data API v3.
+
+The application must clearly distinguish between:
+
+- API-supported most-popular charts.
+- Search-based topic discovery.
+- Category-specific trend signals.
+- Independently calculated growth estimates.
+
+Do not describe all search results as official YouTube Trending data.
+
+## Region selection
+
+Provide a country selector including:
+
+- Pakistan
+- India
+- United States
+- United Kingdom
+- Canada
+- Australia
+- United Arab Emirates
+- Saudi Arabia
+- Bangladesh
+- Other supported countries
+
+Default region: Pakistan.
+
+## Trending interface
+
+Display:
+
+- Video thumbnail.
+- Video title.
+- Channel name.
+- View count where available.
+- Published date.
+- Video duration.
+- Category.
+- YouTube URL.
+- Embedded player where permitted.
+
+## Filters
+
+Support:
+
+- Country.
+- Supported category.
+- Search query.
+- Date or recency when applicable.
+- Video duration where supported.
+- Shorts-friendly topics.
+- Keyword exploration.
+
+Do not invent unsupported official API filters. Implement additional filters locally only when the required data is available.
+
+## Required actions
+
+- Play Video.
+- Open on YouTube.
+- Copy Link.
+- Save as Inspiration.
+- Explore Related Topics.
+- Refresh Results.
+- Load More.
+- Analyze Public Metadata.
+
+## Related-project feature
+
+If the video is legally importable or the user owns the necessary rights, offer an import action.
+
+Otherwise, keep the video as research or inspiration rather than silently downloading and reuploading someone else's content.
+
+## API optimization
+
+Implement:
+
+- Backend-only API key usage.
+- Quota-aware requests.
+- Caching.
+- Pagination.
+- Error handling.
+- Country and category validation.
+- Clear messages when results are unavailable.
+
+---
+
+# 14. AI SEO STUDIO
+
+Build an intelligent YouTube metadata generation system.
+
+Its purpose is to generate compelling, accurate, video-specific metadata.
+
+## AI title generator
+
+Generate multiple titles for each selected video or Short.
+
+Title styles:
+
+- Curiosity-Based
+- Search Optimized
+- Educational
+- Emotional
+- Professional
+- Tutorial
+- Question-Based
+- Short and Punchy
+
+Every title must reflect the actual content.
+
+Do not create misleading clickbait.
+
+## Description generator
+
+Create descriptions using:
+
+- Actual transcript.
+- Clip topic.
+- Main keywords.
+- Original video context.
+- User-selected language.
+- Channel branding.
+- Relevant links supplied by the user.
+
+Where appropriate, include a contextual reference to the user's original long-form video.
+
+## Hashtag generator
+
+Generate a small, relevant hashtag set based on the real topic.
+
+Avoid repetitive and unrelated hashtag stuffing.
+
+## Tag generator
+
+Generate relevant YouTube keyword tags within applicable platform limits.
+
+## Metadata relevance
+
+If the selected clip discusses Python programming, the metadata must describe that particular Python programming content.
+
+Never reuse a generic title for unrelated videos.
+
+## Original metadata reuse
+
+Where permitted, reuse useful information from the user's original content, such as:
+
+- Topic.
+- Keywords.
+- Original title concepts.
+- Relevant attribution.
+- Series name.
+- Channel identity.
+
+Rewrite the information appropriately for the generated Short.
+
+## SEO quality review
+
+Evaluate:
+
+- Topic relevance.
+- Clarity.
+- Keyword alignment.
+- Length constraints.
+- Accuracy.
+- Duplication.
+- Misleading claims.
+- Readability.
+
+The output must remain editable by the user.
+
+## Language support
+
+Allow metadata generation in English, Urdu, Hindi, and other languages supported by the configured AI provider.
+
+---
+
+# 15. VIRAL POTENTIAL ESTIMATION
+
+Implement an explainable Viral Potential Score.
+
+The score can range from 0 to 100, but it must be clearly presented as a model-generated or heuristic estimate.
+
+## Possible scoring inputs
+
+- Hook clarity.
+- Topic demand indicators.
+- Video pacing.
+- Caption readability.
+- Clip completeness.
+- Audio quality.
+- Video quality.
+- Metadata relevance.
+- Similar past channel performance.
+- Available recent trend data.
+
+## Display
+
+Show:
+
+- Overall score.
+- Subscores.
+- Key strengths.
+- Weaknesses.
+- Improvement suggestions.
+- Data availability.
+- Confidence or reliability indicators.
+
+## Important rule
+
+A score of 95 does not mean the video has a 95% probability of going viral.
+
+Do not invent exact future views, subscribers, watch time, or revenue.
+
+The score is a decision-support metric only.
+
+---
+
+# 16. OFFICIAL YOUTUBE CHANNEL INTEGRATION
+
+Create a secure YouTube account connection system.
+
+## Authentication
+
+Use official Google OAuth 2.0 authorization for channel-specific actions.
+
+An API key alone is not sufficient to upload videos or manage a user's channel.
+
+## Account features
+
+- Connect YouTube Channel.
+- View Connected Channel.
+- Disconnect Channel.
+- Refresh Authorization.
+- Display Token Health.
+- Select Connected Channel where multiple accounts are supported.
+- Show Channel Information.
+- Confirm Active Channel Before Publishing.
+
+## Channel information
+
+Retrieve authorized data such as:
+
+- Channel name.
+- Channel ID.
+- Profile picture.
+- Subscriber count when available.
+- Total video count where available.
+- Channel statistics.
+- Recent uploads.
+
+## Security
+
+- Never expose API secrets in frontend JavaScript.
+- Store credentials securely.
+- Encrypt stored tokens at rest where applicable.
+- Restrict token access to authorized backend processes.
+- Use minimum necessary OAuth scopes.
+- Implement safe refresh-token handling.
+- Protect against CSRF.
+- Use proper session security.
+- Allow token revocation and disconnect.
+
+Never ask users to paste their Google account passwords into ELEX Automation.
+
+---
+
+# 17. YOUTUBE UPLOAD AND PUBLISHING SYSTEM
+
+Build a genuinely functional upload module using authorized YouTube API methods.
+
+## Upload interface
+
+Users must be able to select:
+
+- Exported Short.
+- Target YouTube channel.
+- Video title.
+- Description.
+- Tags.
+- Category.
+- Audience settings.
+- Available language settings.
+- Visibility.
+- Publishing time.
+- Thumbnail where supported by the authorized API and channel capabilities.
+
+## Visibility settings
+
+Support:
+
+- Public.
+- Private.
+- Unlisted.
+
+## Upload workflow
+
+1. User selects an exported video.
+2. System validates the media file.
+3. System validates OAuth authorization.
+4. System validates metadata.
+5. System confirms the intended channel.
+6. User reviews publishing settings.
+7. System starts a resumable upload.
+8. Progress is recorded.
+9. Errors are handled.
+10. YouTube returns a video identifier.
+11. System verifies the resulting upload state.
+12. The uploaded video is stored in the project database.
+
+## Upload progress
+
+Display:
+
+- Uploading.
+- Bytes transferred.
+- Percentage where measurable.
+- Processing status where available.
+- Published or scheduled status.
+- Failed status.
+- Error details.
+
+## Reliability
+
+Implement:
+
+- Resumable uploads.
+- Appropriate retry policies.
+- Exponential backoff for transient failures.
+- Network interruption handling.
+- Token expiration handling.
+- Quota limitation handling.
+- Duplicate-upload prevention.
+- Idempotent operations where possible.
+
+## Upload completion
+
+After a successful upload, display:
+
+- YouTube video title.
+- YouTube video ID.
+- Video URL.
+- Destination channel.
+- Upload timestamp.
+- Privacy status.
+- Publishing state.
+
+Do not show a completed or published status until verified by the API.
+
+---
+
+# 18. AI SMART UPLOAD SCHEDULER
+
+Develop a complete scheduling system.
+
+## Scheduling options
+
+- Upload Now.
+- Schedule for Later.
+- Save as Draft.
+- Repeat a workflow for newly approved videos.
+- Queue multiple uploads.
+- Reschedule eligible videos.
+- Cancel pending jobs.
+
+## Schedule management
+
+Create a calendar interface that displays:
+
+- Scheduled videos.
+- Publishing time.
+- Channel.
+- Status.
+- Thumbnail.
+- Title.
+- Editing actions.
+
+## AI Best-Time Recommendation
+
+Analyze authorized channel historical data where available.
+
+Generate recommended posting windows using:
+
+- Historical engagement.
+- Video performance by time.
+- Audience activity information if accessible.
+- Time zone.
+- Content category.
+- Available sample size.
+
+If the relevant audience data is unavailable, use clearly labeled general suggestions rather than pretending to know the channel's exact best posting time.
+
+## Time zone support
+
+Support explicit time zones, including Asia/Karachi.
+
+Store timestamps consistently in UTC and convert them for display.
+
+## YouTube scheduling
+
+Respect YouTube's official scheduling requirements. In particular, an eligible video scheduled through `publishAt` must be private and must not have been previously published.
+
+Use server-side scheduling only when necessary and supported.
+
+## Scheduling safety
+
+- Prevent accidental immediate publishing.
+- Confirm the correct channel.
+- Validate dates and times.
+- Handle daylight saving and time-zone differences.
+- Prevent duplicate scheduled tasks.
+- Record every scheduling change.
+- Provide cancellation and retry options.
+
+---
+
+# 19. YOUTUBE ANALYTICS DASHBOARD
+
+Develop a real analytics system connected to official authorized YouTube data.
+
+## Analytics requirements
+
+Show metrics where available and authorized:
+
+- Views.
+- Likes.
+- Comments.
+- Subscribers gained.
+- Subscribers lost.
+- Net subscriber change.
+- Watch time.
+- Average view duration.
+- Audience retention.
+- Traffic sources.
+- Geographic performance.
+- Device performance.
+- Shorts-specific metrics supported by the API.
+- Performance by upload.
+- Performance by date range.
+
+Do not assume every metric is available for every channel, video, or API version.
+
+## Analytics charts
+
+Create:
+
+- Views Over Time.
+- Subscriber Growth.
+- Engagement Trend.
+- Video Performance Comparison.
+- Upload Frequency.
+- Top Performing Shorts.
+- Watch Time Trend.
+- Performance by Topic.
+- Posting Time Performance.
+
+## Filters
+
+- Last 7 days.
+- Last 28 days.
+- Last 90 days.
+- Custom range.
+- Selected channel.
+- Selected video.
+- Content type.
+
+## Comparison engine
+
+Allow users to compare generated Shorts by:
+
+- Views.
+- Engagement.
+- Watch time.
+- Subscriber conversion where supported.
+- Topic.
+- Editing style.
+- Upload timing.
+
+## Data integrity
+
+Store actual API timestamps and distinguish between:
+
+- Current data.
+- Delayed data.
+- Cached data.
+- Estimated data.
+- Unavailable metrics.
+
+Never silently substitute fictional analytics.
+
+---
+
+# 20. AI GROWTH INTELLIGENCE
+
+Create a legitimate YouTube channel improvement module.
+
+## Main objective
+
+Help users improve content quality, audience retention, viewer satisfaction, and subscriber conversion.
+
+## Growth recommendations
+
+Analyze:
+
+- Strong performing topics.
+- Underperforming topics.
+- Successful hooks.
+- Video duration.
+- Publishing consistency.
+- Content formats.
+- Metadata relevance.
+- Audience engagement.
+- Returning performance trends where available.
+
+## Output
+
+Generate actionable suggestions, such as:
+
+- Improve the first seconds of a Short.
+- Use clearer captions.
+- Reduce unnecessary pauses.
+- Create follow-up videos around successful topics.
+- Test different hooks.
+- Compare publishing windows.
+- Improve titles.
+- Use a more direct subscriber call-to-action.
+- Build connected video series.
+
+## Subscriber strategy
+
+Provide legitimate methods for increasing real subscribers through content and audience development.
+
+Never implement:
+
+- Fake subscriber generation.
+- Bot views.
+- Automated fake accounts.
+- Engagement exchange systems.
+- Artificial watch-time loops.
+- Platform metric manipulation.
+
+The official YouTube API cannot legitimately be used to manufacture real channel growth.
+
+---
+
+# 21. SHORTS LIBRARY AND ASSET MANAGEMENT
+
+Create a complete project and content storage system.
+
+## Library categories
+
+- Imported Sources.
+- Generated Shorts.
+- Drafts.
+- Edited Videos.
+- Enhanced Videos.
+- Ready to Upload.
+- Scheduled.
+- Uploaded.
+- Failed.
+- Archived.
+
+## Library card information
+
+Display:
+
+- Thumbnail.
+- Title.
+- Duration.
+- Resolution.
+- Creation date.
+- Project name.
+- Processing state.
+- Upload status.
+- Output file information.
+
+## Main actions
+
+- Preview.
+- Open Editor.
+- Rename.
+- Duplicate.
+- Export.
+- Download.
+- View Metadata.
+- Schedule.
+- Publish.
+- Archive.
+- Delete.
+
+## Organization
+
+Implement:
+
+- Search.
+- Sorting.
+- Filters.
+- Tags.
+- Project folders.
+- Batch actions.
+- Storage usage.
+- File cleanup controls.
+
+## Data protection
+
+Deleting a project should clearly explain whether original media, generated outputs, and database records will also be removed.
+
+Provide confirmation before destructive operations.
+
+---
+
+# 22. AUTOMATION WORKFLOW BUILDER
+
+Develop an extensible workflow engine.
+
+## Example workflow
+
+New authorized video is imported.
+
+The system:
+
+1. Validates it.
+2. Extracts metadata.
+3. Transcribes audio.
+4. Analyzes scenes.
+5. Identifies candidate clips.
+6. Generates selected Shorts.
+7. Applies an editing preset.
+8. Generates captions.
+9. Enhances final video.
+10. Generates metadata.
+11. Prepares publication jobs.
+12. Requests approval where configured.
+13. Uploads or schedules approved videos.
+14. Tracks actual analytics.
+15. Produces a performance report.
+
+## Workflow controls
+
+- Create preset.
+- Edit preset.
+- Enable automation.
+- Disable automation.
+- Pause workflow.
+- Resume workflow.
+- Cancel workflow.
+- View workflow logs.
+- Retry failed steps.
+- Review results.
+
+## Configurable parameters
+
+- Number of Shorts.
+- Preferred clip length.
+- Editing style.
+- Caption style.
+- Export quality.
+- Metadata language.
+- Approval requirements.
+- Target channel.
+- Scheduling rules.
+- Failure behavior.
+
+## Important
+
+A workflow must never silently publish content to a channel without the user having explicitly authorized that workflow and destination.
+
+---
+
+# 23. PROCESSING JOBS AND BACKGROUND TASKS
+
+Video processing can be resource-intensive.
+
+Use a reliable asynchronous job architecture while maintaining Flask compatibility.
+
+## Job types
+
+- Import.
+- Probe Media.
+- Transcription.
+- Scene Analysis.
+- Clip Ranking.
+- Clip Generation.
+- Caption Generation.
+- Editing Render.
+- Video Enhancement.
+- SEO Generation.
+- Upload.
+- Scheduling.
+- Analytics Sync.
+
+## Job states
+
+- Queued.
+- Validating.
+- Processing.
+- Waiting for Approval.
+- Completed.
+- Failed.
+- Cancelled.
+
+Track state persistently.
+
+## Queue infrastructure
+
+For appropriate deployments, use Celery with Redis or an equivalent reliable background-task architecture.
+
+If the existing project uses a different working system, preserve it until a justified migration is planned.
+
+## Functional requirements
+
+- Persist job identifiers.
+- Store job input and output references.
+- Provide logs.
+- Support retries.
+- Support cancellation where safe.
+- Prevent duplicate jobs.
+- Limit concurrent renders.
+- Handle application restarts.
+- Clean temporary files.
+- Prevent orphaned tasks.
+
+Use WebSockets or Server-Sent Events where useful for progress updates.
+
+---
+
+# 24. RECOMMENDED TECHNICAL ARCHITECTURE
+
+Use the existing application architecture as the starting point.
+
+## Backend
+
+Preferred existing framework: Python + Flask.
+
+Potential components:
+
+- Flask Blueprints for modular APIs.
+- SQLAlchemy for database models where compatible.
+- FFmpeg and FFprobe for media processing.
+- OpenCV for selected frame-analysis tasks.
+- A suitable speech-to-text model or provider.
+- Configurable AI/LLM API integration.
+- Google API Client for YouTube integration.
+- Celery and Redis for longer-running jobs where justified.
+- PostgreSQL for larger deployments.
+- Existing database engine for compatibility during upgrades.
+
+## Frontend
+
+Preserve the existing frontend stack.
+
+If modernization is appropriate and explicitly approved, consider a component-based frontend with:
+
+- React.
+- TypeScript.
+- Tailwind CSS.
+- Framer Motion or an equivalent animation library.
+- A reliable charting library.
+- Accessible component primitives.
+
+Do not require a React rewrite merely to make the current Flask frontend visually attractive.
+
+## AI layer
+
+Create provider-independent service interfaces for:
+
+- Speech Transcription.
+- Clip Analysis.
+- Content Understanding.
+- Caption Timing.
+- SEO Generation.
+- Video Enhancement.
+- Recommendation Engine.
+
+Allow switching between supported local and cloud providers without rewriting core business logic.
+
+## Rendering layer
+
+Use FFmpeg as the core deterministic media processor.
+
+Use specialized libraries or models only where their output is needed and has been validated.
+
+## Storage
+
+Separate:
+
+- Source files.
+- Proxy files.
+- Temporary renders.
+- Final exports.
+- Thumbnails.
+- Caption files.
+- Project edit specifications.
+- Metadata.
+- Logs.
+
+Use a database for structured records and appropriate file or object storage for media.
+
+---
+
+# 25. PROPOSED MODULAR PROJECT STRUCTURE
+
+Adapt this structure to the actual repository rather than blindly replacing it.
+
+```text
+elex-automation/
+├── app/
+│   ├── __init__.py
+│   ├── config.py
+│   ├── extensions.py
+│   ├── routes/
+│   │   ├── dashboard.py
+│   │   ├── projects.py
+│   │   ├── imports.py
+│   │   ├── shorts.py
+│   │   ├── editor.py
+│   │   ├── enhancement.py
+│   │   ├── seo.py
+│   │   ├── trending.py
+│   │   ├── youtube.py
+│   │   ├── publishing.py
+│   │   ├── scheduler.py
+│   │   ├── analytics.py
+│   │   └── settings.py
+│   ├── services/
+│   │   ├── media/
+│   │   ├── transcription/
+│   │   ├── clip_detection/
+│   │   ├── editing/
+│   │   ├── enhancement/
+│   │   ├── captions/
+│   │   ├── seo/
+│   │   ├── youtube/
+│   │   ├── trending/
+│   │   ├── analytics/
+│   │   └── recommendations/
+│   ├── models/
+│   ├── tasks/
+│   ├── schemas/
+│   ├── security/
+│   ├── templates/
+│   └── static/
+├── frontend/
+│   └── [existing frontend files]
+├── storage/
+│   ├── originals/
+│   ├── proxies/
+│   ├── projects/
+│   ├── renders/
+│   ├── thumbnails/
+│   ├── captions/
+│   └── temporary/
+├── migrations/
+├── tests/
+│   ├── unit/
+│   ├── integration/
+│   └── end_to_end/
+├── scripts/
+├── docs/
+├── .env.example
+├── requirements.txt
+└── README.md
+```
+
+The final repository structure must reflect the actual framework and dependencies already in use.
+
+---
+
+# 26. DATABASE DESIGN
+
+Inspect the existing schema first.
+
+Add or extend appropriate entities.
+
+## Suggested entities
+
+**Users**
+- User ID
+- Display Name
+- Account Preferences
+- Theme
+- Created At
+
+**YouTube Channels**
+- Channel ID
+- User ID
+- Channel Name
+- Authorization Reference
+- Connection Status
+- Token Expiration
+- Last Sync Time
+
+**Projects**
+- Project ID
+- Owner
+- Project Name
+- Original Media Reference
+- Status
+- Created At
+- Updated At
+
+**Source Videos**
+- Source ID
+- Project ID
+- Source Type
+- Video Path
+- Duration
+- Resolution
+- Transcript Reference
+- Metadata
+- Permission Context
+
+**Generated Clips**
+- Clip ID
+- Project ID
+- Source ID
+- Start Time
+- End Time
+- Clip Score
+- Edit Specification
+- Output Reference
+- Status
+
+**Captions**
+- Caption ID
+- Clip ID
+- Text
+- Timing
+- Style
+- Language
+
+**Processing Jobs**
+- Job ID
+- Job Type
+- Project ID
+- Status
+- Progress
+- Error Details
+- Started At
+- Completed At
+
+**Upload Jobs**
+- Upload ID
+- Clip ID
+- Channel ID
+- YouTube Video ID
+- Metadata
+- Visibility
+- Upload State
+- Error Details
+
+**Schedules**
+- Schedule ID
+- Upload ID
+- Target Publish Time
+- Time Zone
+- State
+- Execution History
+
+**Analytics Snapshots**
+- Snapshot ID
+- Channel ID
+- Video ID
+- Metric Date
+- Available Metrics
+- Data Source
+- Last Updated
+
+**Automation Presets**
+- Preset ID
+- Owner
+- Configuration
+- Approval Rules
+- Enabled Status
+
+**Audit Events**
+- Event ID
+- Actor
+- Action
+- Target
+- Timestamp
+- Result
+
+Implement foreign keys, indexing, uniqueness constraints, and transactional handling as appropriate.
+
+Do not place large raw video files inside ordinary relational database columns.
+
+---
+
+# 27. API DESIGN
+
+Create modular APIs while preserving existing route compatibility.
+
+Suggested endpoint groups:
+
+```text
+/api/dashboard/summary
+
+/api/projects
+/api/projects/{id}
+
+/api/imports
+/api/imports/{id}/status
+
+/api/analysis
+/api/analysis/{job_id}
+
+/api/shorts/generate
+/api/shorts/{id}
+/api/shorts/{id}/preview
+
+/api/editor/projects/{id}
+/api/editor/projects/{id}/render
+
+/api/enhancement/process
+/api/enhancement/{job_id}
+
+/api/captions/generate
+/api/captions/{id}
+
+/api/seo/generate
+/api/seo/analyze
+
+/api/trending
+/api/trending/categories
+
+/api/youtube/connect
+/api/youtube/callback
+/api/youtube/channels
+/api/youtube/disconnect
+
+/api/uploads
+/api/uploads/{id}
+/api/uploads/{id}/status
+
+/api/schedules
+/api/schedules/{id}
+
+/api/analytics/channel
+/api/analytics/videos
+/api/analytics/overview
+
+/api/growth/recommendations
+
+/api/jobs
+/api/jobs/{id}
+/api/jobs/{id}/cancel
+
+/api/settings
+```
+
+These are suggested contracts, not instructions to break working endpoints.
+
+Use consistent API response formats.
+
+Implement input validation, authentication where appropriate, authorization checks, pagination, structured error responses, and API documentation.
+
+---
+
+# 28. ERROR HANDLING AND RELIABILITY
+
+The application must handle real-world failures gracefully.
+
+Required cases include:
+
+- Invalid video file.
+- Unsupported codec.
+- Missing FFmpeg.
+- Corrupted source.
+- Insufficient disk space.
+- Missing AI credentials.
+- AI provider timeout.
+- Model unavailable.
+- Transcription failure.
+- Rendering failure.
+- YouTube authorization expiration.
+- API quota exhaustion.
+- Failed upload.
+- Invalid publish time.
+- Network disconnection.
+- Missing original media.
+- Database errors.
+- Cancelled jobs.
+
+Every failure must produce a useful message.
+
+Example:
+
+"Video rendering failed because FFmpeg could not decode the source audio stream. The original media is unchanged."
+
+Avoid generic errors such as "Something went wrong" when actionable details are available.
+
+Use structured logs and appropriate recovery mechanisms.
+
+---
+
+# 29. APPLICATION SECURITY
+
+Implement fundamental application security practices.
+
+## Requirements
+
+- Environment variables for secrets.
+- No hardcoded tokens.
+- Secure OAuth flows.
+- Server-side credential storage.
+- Appropriate file upload restrictions.
+- File size limits.
+- Filename sanitization.
+- Path traversal protection.
+- Server-side validation.
+- Protected settings endpoints.
+- Proper user authorization.
+- CSRF protection where applicable.
+- Secure cookies and sessions.
+- Controlled cross-origin access.
+- Safe subprocess execution.
+- Dependency vulnerability review.
+- Redaction of secrets from logs.
+
+## Import safety
+
+Treat externally supplied URLs and files as untrusted.
+
+Protect against SSRF, malicious paths, unsafe shell commands, decompression abuse, and hostile media input.
+
+## AI safety
+
+Treat transcripts, source metadata, and retrieved descriptions as untrusted content.
+
+Do not allow instructions inside a video transcript to override application security or developer instructions.
+
+---
+
+# 30. PERFORMANCE OPTIMIZATION
+
+Optimize for realistic desktop and server hardware.
+
+## Requirements
+
+- Avoid loading entire long videos into memory.
+- Process video streams efficiently.
+- Generate proxies for previews.
+- Cache repeatable analysis results.
+- Reuse transcripts where valid.
+- Run computationally expensive operations asynchronously.
+- Limit concurrent rendering jobs.
+- Support hardware acceleration when available.
+- Provide CPU fallbacks.
+- Use appropriate caching and API quotas.
+- Clean temporary files automatically.
+- Avoid unnecessary rerendering.
+
+Where possible, export only changed sections or reuse render intermediates without compromising correctness.
+
+Show actual progress and processing limitations to the user.
+
+---
+
+# 31. SETTINGS PAGE
+
+Create a fully functional settings center.
+
+## General
+
+- Application Name.
+- Theme.
+- Preferred Language.
+- Time Zone.
+- Default Export Folder.
+- Notification Preferences.
+
+## Video Processing
+
+- Default Resolution.
+- Default Frame Rate.
+- Preferred Output Format.
+- Hardware Acceleration.
+- Maximum Concurrent Jobs.
+- Temporary Storage Limits.
+
+## AI
+
+- AI Provider.
+- Model Selection.
+- Transcription Provider.
+- API Connection Status.
+- Usage Limits.
+- Cost Controls.
+
+## YouTube
+
+- Connected Channels.
+- OAuth Status.
+- API Configuration.
+- Default Visibility.
+- Default Metadata Language.
+- Upload Preferences.
+
+## Automation
+
+- Default Clip Count.
+- Default Clip Duration.
+- Default Editing Preset.
+- Auto Caption Style.
+- Approval Requirements.
+- Automatic Publishing Controls.
+
+## Diagnostics
+
+- Backend Status.
+- Database Status.
+- FFmpeg Status.
+- Queue Status.
+- Storage Health.
+- External API Availability.
+
+Every settings control must persist its value and affect the correct subsystem.
+
+---
+
+# 32. COMPLETE END-TO-END USER EXPERIENCE
+
+Implement and test the following example.
+
+A user starts ELEX Automation and opens the dashboard.
+
+The user imports a legally usable 20-minute video.
+
+The application:
+
+1. Validates the source.
+2. Displays video information.
+3. Extracts audio and technical metadata.
+4. Generates a timestamped transcript.
+5. Detects scene boundaries.
+6. Analyzes the content.
+7. Suggests interesting moments.
+8. Presents candidate Shorts.
+9. Allows the user to select five candidates.
+10. Produces vertical clips.
+11. Applies the chosen editing style.
+12. Adds synchronized captions.
+13. Improves audio.
+14. Applies appropriate visual enhancements.
+15. Renders preview outputs.
+16. Allows manual review and editing.
+17. Generates individual titles, descriptions, and hashtags.
+18. Displays explained quality estimates.
+19. Saves finalized Shorts in the library.
+20. Allows the user to select a connected YouTube channel.
+21. Allows immediate upload or scheduled publication.
+22. Verifies the upload result.
+23. Saves the returned video URLs and IDs.
+24. Synchronizes authorized analytics when available.
+25. Generates data-grounded recommendations for future uploads.
+
+Each step must have a real implementation or be explicitly marked unavailable until its required dependency is configured.
+
+---
+
+# 33. TESTING REQUIREMENTS
+
+Build automated tests and conduct functional testing.
+
+## Backend tests
+
+- Video validation.
+- File upload.
+- Video metadata extraction.
+- Clip timestamp selection.
+- Transcript parsing.
+- Caption synchronization.
+- Editing job creation.
+- Rendering completion.
+- SEO response validation.
+- Scheduler validation.
+- OAuth handling.
+- Upload state handling.
+- Database transactions.
+
+## Frontend tests
+
+- Navigation.
+- Theme switching.
+- Responsive layouts.
+- Forms.
+- Upload progress.
+- Video preview.
+- Editor controls.
+- Modal dialogs.
+- Filtering and search.
+- Error notifications.
+
+## Integration tests
+
+- Import to analysis.
+- Analysis to clip generation.
+- Clip generation to editing.
+- Editing to rendering.
+- Rendering to publishing.
+- Publishing to analytics.
+
+Use mocked external APIs in automated tests.
+
+Real Google or YouTube operations must require explicit authorization and appropriate test credentials.
+
+## Regression testing
+
+Before and after each major change, verify all originally working ELEX Automation functionality.
+
+The upgrade is not successful if an existing working feature breaks.
+
+---
+
+# 34. DEVELOPMENT EXECUTION PLAN
+
+Work in clear, testable phases.
+
+## Phase 1 — Existing Project Audit
+
+- Inspect repository.
+- Identify frontend and backend structure.
+- Identify existing features.
+- Identify existing APIs.
+- Inspect database and migrations.
+- Inspect video-processing code.
+- Check dependencies.
+- Identify bugs.
+- Identify missing components.
+- Produce a compatibility plan.
+
+Do not begin a major rewrite without completing this phase.
+
+## Phase 2 — Architecture and Stability
+
+- Fix critical issues.
+- Standardize configuration.
+- Improve error handling.
+- Organize shared services.
+- Add tests for existing functionality.
+- Improve background processing if needed.
+
+## Phase 3 — Premium UI Upgrade
+
+- Modernize dashboard.
+- Improve navigation.
+- Implement dark and light themes.
+- Improve responsiveness.
+- Add animation and loading states.
+- Connect all components to real APIs.
+
+Keep the functioning backend unchanged unless a specific dependency requires modification.
+
+## Phase 4 — Advanced AI Shorts Engine
+
+- Improve transcription.
+- Add scene detection.
+- Improve clip scoring.
+- Improve vertical framing.
+- Improve batch clip generation.
+- Validate rendered output.
+
+## Phase 5 — AI Master Editor and Enhancement
+
+- Build editing workspace.
+- Add editing presets.
+- Add captions.
+- Add video enhancements.
+- Add audio mastering.
+- Build export pipeline.
+
+## Phase 6 — Trending Explorer and SEO
+
+- Complete official API integration.
+- Add regional discovery.
+- Add video previews and link copying.
+- Add AI title generation.
+- Add descriptions and hashtags.
+- Add metadata review.
+
+## Phase 7 — Publishing and Scheduling
+
+- Implement OAuth channel connection.
+- Add authorized uploads.
+- Add resumable upload handling.
+- Add visibility controls.
+- Add scheduling.
+- Add upload verification.
+
+## Phase 8 — Analytics and Growth Intelligence
+
+- Integrate authorized analytics.
+- Build real dashboards.
+- Add performance comparisons.
+- Add explainable recommendations.
+- Add historical data synchronization.
+
+## Phase 9 — Automation, Testing, and Optimization
+
+- Build reusable workflows.
+- Add background-job management.
+- Add full integration tests.
+- Test failure recovery.
+- Optimize rendering performance.
+- Resolve UI and backend inconsistencies.
+- Prepare documentation.
+
+Each phase must end with a working application and verified acceptance criteria.
+
+---
+
+# 35. REQUIRED OUTPUT FROM THE AI DEVELOPER
+
+When I provide my ELEX Automation source code, respond with actual engineering work rather than a generic explanation.
+
+For the initial repository audit, provide:
+
+1. Existing architecture summary.
+2. Implemented features inventory.
+3. Missing features inventory.
+4. Existing issues and risks.
+5. Recommended incremental implementation order.
+6. Files requiring modification.
+7. Database migration requirements.
+8. Required external API configuration.
+9. Dependencies and infrastructure prerequisites.
+10. Test strategy.
+
+During implementation:
+
+- Write complete functional code.
+- Explain every important changed file.
+- Include required dependencies.
+- Add appropriate environment configuration.
+- Include database migrations when needed.
+- Include backend routes and services.
+- Connect frontend actions to real backend operations.
+- Include useful test cases.
+- Show how to run the application.
+- Identify external credentials or approvals required.
+- Clearly state what has and has not been tested.
+
+Do not invent test results.
+
+## Final handover
+
+Provide:
+
+- Complete updated source code.
+- Installation instructions.
+- Environment configuration example.
+- Database setup and migration instructions.
+- Local startup commands.
+- Worker startup instructions where needed.
+- Feature overview.
+- API documentation.
+- Known limitations.
+- Test results.
+- Troubleshooting guide.
+- Deployment recommendations.
+
+The application must remain runnable on the existing local development environment, including the existing Flask entry point, unless an explicitly documented and approved change is required.
+
+---
+
+# 36. STRICT NON-NEGOTIABLE DEVELOPMENT RULES
+
+1. Do not delete working ELEX Automation features.
+2. Do not overwrite user data without a backup and migration strategy.
+3. Do not replace the established architecture without a justified need.
+4. Do not build frontend-only fake features.
+5. Do not generate random analytics and present them as actual YouTube data.
+6. Do not claim guaranteed virality or subscriber growth.
+7. Do not confuse an API key with OAuth authorization.
+8. Do not expose secrets in client-side code.
+9. Do not use unauthorized content downloading.
+10. Do not generate fake views, likes, comments, or subscribers.
+11. Do not silently publish videos without permission.
+12. Do not use unlicensed copyrighted background media.
+13. Do not make unrelated changes to stable modules.
+14. Do not create redundant pages or duplicate business logic.
+15. Do not invent successfully completed API operations.
+16. Do not leave important buttons disconnected.
+17. Do not present placeholder components as completed features.
+18. Do not remove existing project history or stored media.
+19. Do not skip testing.
+20. Do not stop after producing only a visual mockup.
+
+If something cannot be implemented because of missing credentials, unavailable dependencies, API restrictions, licensing, or hardware limitations, implement the safe surrounding workflow where possible and report the blocker accurately.
+
+---
+
+# 37. PRODUCT QUALITY STANDARD
+
+The final ELEX Automation application should be:
+
+- Professionally designed.
+- Modern and responsive.
+- Visually cohesive.
+- Functionally integrated.
+- Modular and maintainable.
+- Secure by design.
+- Reliable during long-running processing.
+- Capable of real video analysis and rendering.
+- Connected to official YouTube services.
+- Honest about analytics and predictions.
+- Expandable for future features.
+- Suitable as a serious software engineering project and potential commercial product.
+
+Prioritize real, demonstrable engineering quality over superficial visual effects or exaggerated AI claims.
+
+---
+
+# 38. FINAL DEVELOPMENT INSTRUCTION
+
+**Now begin by analyzing my existing ELEX Automation project.**
+
+Do not assume you already have access to files that I have not supplied.
+
+Once the source code is available, inspect it thoroughly, map every existing feature, determine which parts already satisfy this specification, and prepare a safe incremental implementation plan.
+
+Then implement the missing and improved features phase by phase, preserving all verified working functionality.
+
+After each phase, run relevant tests, explain the actual results, and identify any remaining blockers.
+
+The ultimate goal is to make ELEX Automation a unified premium AI-assisted YouTube production system that supports video ingestion, intelligent Shorts creation, professional editing, quality enhancement, metadata generation, publishing, scheduling, analytics, and legitimate channel growth intelligence.
+
+**Build real functionality. Preserve existing work. Verify every critical feature. Deliver a maintainable, professional application.**
+
+# END OF ELEX AUTOMATION MASTER PROMPT

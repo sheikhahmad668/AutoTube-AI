@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head"><div><h1>Shorts Library</h1><p>Every source, generated Short, enhanced export and upload in one place.</p></div>
+  <button class="btn" id="storageBtn"><i data-lucide="hard-drive"></i>Storage</button></div>
+<div class="tabs" id="cats"></div>
+<div class="row mb"><input type="search" id="q" placeholder="Search titles and transcripts…" style="max-width:320px">
+  <select id="sort" style="width:auto"><option value="newest">Newest</option><option value="oldest">Oldest</option><option value="score">Highest score</option><option value="title">Title A–Z</option><option value="duration">Longest</option></select>
+  <select id="folder" style="width:auto"><option value="">All folders</option></select><span class="grow"></span>
+  <div class="row hidden" id="batch"><span id="selCount" class="small muted"></span>
+    <button class="btn btn-sm" data-b="render"><i data-lucide="wand-2"></i>Render</button><button class="btn btn-sm" data-b="folder"><i data-lucide="folder-input"></i>Move</button>
+    <button class="btn btn-sm" data-b="archive"><i data-lucide="archive"></i>Archive</button><button class="btn btn-sm" data-b="unarchive"><i data-lucide="archive-restore"></i>Restore</button>
+    <button class="btn btn-sm btn-danger" data-b="delete"><i data-lucide="trash-2"></i>Delete</button></div></div>
+<div id="items" class="grid g-auto-sm"></div>
+{% endblock %}

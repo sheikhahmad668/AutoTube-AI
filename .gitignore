@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+instance/
+storage/
+.pytest_cache/
+tools/
+install_log.txt
+selftest_log.txt
+*.db
+*.db-wal
+*.db-shm
+client_secret*.json
+token*.json
+*.mp4
+*.mkv

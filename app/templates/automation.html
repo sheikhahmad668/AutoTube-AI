@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head"><div><h1>Automation Workflows</h1><p>Reusable pipelines: analyze → generate Shorts → apply style → captions → metadata → (approve) → upload or schedule. Nothing is published unless you explicitly authorize the workflow and its channel.</p></div>
+  <button class="btn btn-primary" id="newWf"><i data-lucide="plus"></i>New workflow</button></div>
+<div class="grid g-auto" id="presets"></div>
+<div class="card mt-l"><div class="card-head"><h2><i data-lucide="history"></i>Workflow Runs</h2><button class="btn btn-sm" id="reload"><i data-lucide="refresh-cw"></i></button></div><div id="runs" class="col"></div></div>
+{% endblock %}

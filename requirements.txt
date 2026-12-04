@@ -1,0 +1,21 @@
+# ELEX Automation — core dependencies (Python 3.10+)  [rev 4]
+Flask>=3.0
+Flask-SQLAlchemy>=3.1
+SQLAlchemy>=2.0
+python-dotenv>=1.0
+requests>=2.31
+cryptography>=42.0
+numpy>=1.26
+# Face-aware reframing: ELEX bundles the YuNet face model (OpenCV 4.8+ and 5.x) plus a Haar cascade fallback
+opencv-python-headless>=4.8
+# Official Google / YouTube client libraries
+google-api-python-client>=2.120
+google-auth>=2.28
+google-auth-oauthlib>=1.2
+google-auth-httplib2>=0.2
+# YouTube link import: downloader + the JavaScript runtime YouTube now requires (Deno, installed via pip)
+yt-dlp[default,deno]>=2026.11.23
+# Time-zone database (needed on Windows for zoneinfo, e.g. Asia/Karachi)
+tzdata>=2024.1
+# Tests
+pytest>=8.0

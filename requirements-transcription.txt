@@ -1,0 +1,3 @@
+# Optional: free, local speech-to-text (Whisper) for captions and speech-aware clip selection.
+# The first analysis downloads the selected Whisper model (base ≈ 150 MB).
+faster-whisper>=1.0

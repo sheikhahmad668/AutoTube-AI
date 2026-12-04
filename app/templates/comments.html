@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head"><div><h1>Comment Manager</h1><p>Read, reply to and moderate comments on your channel through the official API.</p></div></div>
+<div class="card mb"><div class="row">
+  <div class="seg" id="mod"><button data-m="published" class="on">Published</button><button data-m="heldForReview">Held for review</button><button data-m="likelySpam">Likely spam</button></div>
+  <select id="video" style="width:auto;max-width:320px"><option value="">All videos</option></select>
+  <input type="search" id="q" placeholder="Search comments…" style="max-width:260px"><button class="btn" id="go"><i data-lucide="search"></i>Load</button></div></div>
+<div id="list" class="col"></div>
+<div class="row mt-l" style="justify-content:center"><button class="btn hidden" id="more">Load more</button></div>
+{% endblock %}

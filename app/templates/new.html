@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head"><div><h1>New Project</h1><p>Upload a long video from your computer or paste a YouTube link. ELEX keeps the original quality, validates it with FFprobe and can take it all the way to finished Shorts automatically.</p></div></div>
+<div class="split">
+  <div class="col" style="gap:18px">
+    <div class="card">
+      <div class="seg mb" id="srcTabs"><button data-t="file" class="on"><i data-lucide="hard-drive-upload"></i> Upload from computer</button><button data-t="link"><i data-lucide="youtube"></i> YouTube link</button></div>
+
+      <div id="fileTab">
+        <div class="dropzone" id="drop"><div class="icon"><i data-lucide="upload-cloud"></i></div><h2>Drop a video here or click to browse</h2>
+          <p class="muted mt-s">MP4, MOV, MKV, WebM, M4V, AVI · stored locally on this computer in full quality</p><input type="file" id="file" accept="video/*,.mkv" hidden></div>
+        <p id="fileInfo" class="muted small mt-s">No file selected</p>
+      </div>
+
+      <div id="linkTab" class="hidden">
+        <div class="row nowrap"><input type="url" id="ytUrl" placeholder="https://www.youtube.com/watch?v=…  or  https://youtu.be/…  or a Shorts link" style="flex:1">
+          <button class="btn" id="checkLink"><i data-lucide="scan-search"></i>Check link</button></div>
+        <div id="linkInfo" class="mt"></div>
+      </div>
+
+      <div class="grid g2 mt">
+        <label class="field">Project name<input type="text" id="pname" placeholder="Defaults to the video title"></label>
+        <label class="field" id="qualityField">Download quality<select id="quality"><option value="">Original — best available (up to 4K / 8K)</option></select></label>
+      </div>
+
+      <div class="divider"></div>
+      <b>After import</b>
+      <div class="grid g2 mt-s">
+        <label class="field">What should ELEX do next?<select id="after">
+          <option value="auto" selected>Full auto: find moments → render Shorts → captions → SEO metadata</option>
+          <option value="analyze">Find Shorts only (analyze, I'll pick and render)</option>
+          <option value="none">Just import</option></select></label>
+        <label class="field" id="presetField">Editing style<select id="autoPreset"></select></label>
+        <label class="field" id="countField">Number of Shorts<input type="number" id="autoCount" min="1" max="20" value="5"></label>
+        <label class="field" id="lenField">Clip length (seconds)<input type="number" id="autoLen" min="10" max="180" value="45"></label>
+        <label class="field" id="capField">Caption style<select id="autoCaption"></select></label>
+        <label class="field" id="qualField">Export quality<select id="autoQuality"><option value="balanced">Balanced</option><option value="fast">Fast</option><option value="high">High</option><option value="max">Maximum</option></select></label>
+      </div>
+      <p class="small faint mt-s" id="afterHelp"></p>
+
+      <div class="divider"></div>
+      <label class="check"><input type="checkbox" id="rights"> <span>I own this video or have permission to download, edit and publish it (for example it's from my own channel or licensed Creative Commons).</span></label>
+      <div class="row end mt"><button class="btn btn-primary" id="startImport" disabled><i data-lucide="file-up"></i>Import video</button></div>
+      <div id="uploadState" class="mt hidden"></div>
+    </div>
+    <div class="card hidden" id="previewCard"><div class="card-head"><h2><i data-lucide="film"></i>Import Preview</h2><span id="previewBadge"></span></div><div id="preview"></div></div>
+  </div>
+  <div class="col" style="gap:18px">
+    <div class="card"><div class="card-head"><h2><i data-lucide="shield-check"></i>About YouTube links</h2></div>
+      <ul class="small muted" style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px">
+        <li>ELEX downloads the original streams in the best quality YouTube has (4K, 2K, 60fps…) and merges them without re-encoding.</li>
+        <li>“Check link” shows the title, channel, maximum quality, size and licence, and whether the video belongs to your connected channel.</li>
+        <li>Only download videos you own or have permission to reuse. Downloading other people's videos without permission breaks YouTube's Terms of Service and copyright law.</li>
+        <li>Private, members-only, age-restricted and live videos can't be imported by link.</li></ul></div>
+    <div class="card"><div class="card-head"><h2><i data-lucide="folder-open"></i>Your Projects</h2></div><div id="projectList" class="list"></div></div>
+  </div>
+</div>
+{% endblock %}

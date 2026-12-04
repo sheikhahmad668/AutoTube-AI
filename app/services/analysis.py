@@ -166,7 +166,7 @@ def scan_video(src, width, height, duration, ctx=None, pct=(0, 100), threshold=0
     import threading
     w = 320
     h = max(2, int(round(w * height / max(width, 1) / 2) * 2))
-    graph = (f"[0:v]split=2[s][v];[s]scale=192:-2,select='gt(scene,{threshold})',showinfo[so];"
+    graph = (f"[0:v]split=2[s][v];[s]scale=192:-2,select='eq(n\\,0)+gt(scene,{threshold})',showinfo[so];"
              f"[v]fps=1,scale={w}:{h},format=bgr24[vo]")
     cmd = [media.ffmpeg_bin(), "-hide_banner", "-nostdin", "-loglevel", "info", "-i", src, "-an",
            "-filter_complex", graph, "-map", "[vo]", "-f", "rawvideo", "pipe:1", "-map", "[so]", "-f", "null", "-"]
@@ -225,7 +225,13 @@ def scan_video(src, width, height, duration, ctx=None, pct=(0, 100), threshold=0
             ctx.proc = None
     if proc.returncode != 0 or i == 0:
         raise JobFailed("Combined scene/frame scan failed: " + " / ".join(l.strip() for l in err_lines[-3:])[:400])
-    times = [float(m) for line in err_lines for m in re.findall(r"pts_time:([0-9.]+)", line)]
+    # The first frame is always passed through (eq(n,0)) so the scene output is never empty: FFmpeg 7+
+    # fails the whole command when an output receives no packets. Drop that forced frame (output n:0).
+    times = []
+    for line in err_lines:
+        m = re.search(r"\bn:\s*(\d+)\s.*?pts_time:([0-9.]+)", line)
+        if m and int(m.group(1)) > 0:
+            times.append(float(m.group(2)))
     scenes = sorted(set(round(x, 2) for x in times))
     visual = {"motion": motion, "blank": blank, "faces": faces, "luma": luma, "faces_available": detect is not None,
               "face_backend": face_backend() if detect is not None else None}

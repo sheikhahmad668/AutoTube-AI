@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head"><div><h1>Settings</h1><p>Every setting is saved to your local database and used by the matching subsystem.</p></div></div>
+<div class="tabs" id="tabs">
+  <button data-t="general">General</button><button data-t="video">Video Processing</button><button data-t="ai">AI</button><button data-t="youtube">YouTube</button>
+  <button data-t="automation">Automation</button><button data-t="credentials">Credentials</button><button data-t="diagnostics">Diagnostics</button></div>
+<div id="pane"></div>
+{% endblock %}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="{{ theme }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>{{ page_title }} · {{ app_name }}</title>
+  <script>
+    (function () { try { var t = localStorage.getItem("elex-theme"); if (t) document.documentElement.dataset.theme = t;
+      if (localStorage.getItem("elex-sidebar") === "collapsed") document.documentElement.classList.add("sb-collapsed"); } catch (e) {} })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/elex.css') }}">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%238B5CF6'/><stop offset='1' stop-color='%2322D3EE'/></linearGradient></defs><rect width='64' height='64' rx='16' fill='url(%23g)'/><text x='32' y='44' font-size='34' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'>E</text></svg>">
+  <script src="{{ url_for('static', filename='vendor/lucide.min.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='vendor/chart.umd.js') }}" defer></script>
+</head>
+<body>
+<div class="bg-atmos"><span></span></div>
+<div class="app" id="app">
+  <aside class="sidebar" aria-label="Main navigation">
+    <div class="brand">
+      <div class="brand-mark">E</div>
+      <div class="brand-text"><b>ELEX</b><span>AI YouTube Automation</span></div>
+    </div>
+    <nav class="nav">
+      {% for key, href, label, icon in nav %}
+        {% if key in ("seo", "publish", "growth", "jobs") %}<div class="nav-sep"></div>{% endif %}
+        <a href="{{ href }}" class="{% if key == page %}active{% endif %}" title="{{ label }}"><i data-lucide="{{ icon }}"></i><span>{{ label }}</span></a>
+      {% endfor %}
+    </nav>
+    <div class="sidebar-foot">
+      <button class="btn btn-ghost btn-sm grow" id="collapseBtn" title="Collapse sidebar"><i data-lucide="panel-left-close"></i><span class="label">Collapse</span></button>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <button class="btn btn-ghost btn-icon mobile-only" id="menuBtn" aria-label="Open menu"><i data-lucide="menu"></i></button>
+      <div class="page-title">{{ page_title }}</div>
+      <div class="search-box">
+        <i data-lucide="search"></i>
+        <input type="search" id="globalSearch" placeholder="Search projects, Shorts, uploads…" autocomplete="off">
+        <div class="dropdown hidden" id="searchResults" style="left:0;right:0"></div>
+      </div>
+      <div class="rel">
+        <button class="btn btn-ghost btn-icon" id="bellBtn" aria-label="Notifications"><i data-lucide="bell"></i><span class="bell-count hidden" id="bellCount"></span></button>
+        <div class="dropdown hidden" id="bellMenu" style="width:380px;max-height:480px;overflow:auto"></div>
+      </div>
+      <button class="btn btn-ghost btn-icon" id="themeBtn" aria-label="Toggle theme"><i data-lucide="sun-moon"></i></button>
+      <div class="rel">
+        <button class="btn btn-ghost" id="acctBtn" style="padding:5px 8px"><img class="avatar" id="acctAvatar" alt="" style="width:28px;height:28px"><span id="acctName" class="ellipsis" style="max-width:140px">Account</span><i data-lucide="chevron-down"></i></button>
+        <div class="dropdown hidden" id="acctMenu"></div>
+      </div>
+    </header>
+    <main class="content" id="content" data-page="{{ page }}">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script src="{{ url_for('static', filename='js/core.js') }}"></script>
+<script src="{{ url_for('static', filename='js/pages-studio.js') }}"></script>
+<script src="{{ url_for('static', filename='js/pages-youtube.js') }}"></script>
+<script>
+  window.ELEX_PAGE = {{ page|tojson }};
+  window.ELEX_CTX = {{ (ctx if ctx is defined else {})|tojson }};
+  document.addEventListener("DOMContentLoaded", function () { ELEX.boot(window.ELEX_PAGE); });
+</script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

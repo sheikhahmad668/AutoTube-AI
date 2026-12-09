@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head">
+  <div><h1 id="greet">Welcome to ELEX</h1><p>Your command center for turning long videos into Shorts, publishing them and learning from real channel data.</p></div>
+  <div class="row"><a class="btn" href="/new"><i data-lucide="upload"></i>Import video</a><a class="btn btn-primary" href="/shorts"><i data-lucide="sparkles"></i>Generate Shorts</a></div>
+</div>
+<div id="channelStrip" class="mb"></div>
+<div class="grid g4" id="stats">{% for i in range(8) %}<div class="skeleton" style="height:96px"></div>{% endfor %}</div>
+<div class="split mt-l">
+  <div class="col" style="gap:18px">
+    <div class="card"><div class="card-head"><h2><i data-lucide="line-chart"></i>YouTube Performance</h2>
+      <div class="seg" id="perfRange"><button data-d="7">7 days</button><button data-d="28" class="on">28 days</button><button data-d="90">90 days</button></div></div>
+      <div id="perfBody"><div class="chart-box"><canvas id="perfChart"></canvas></div></div><div id="perfMeta" class="small faint mt-s"></div></div>
+    <div class="card"><div class="card-head"><h2><i data-lucide="folder-open"></i>Recent Projects</h2><a href="/library?category=sources" class="small">View all</a></div><div id="projects" class="grid g3"></div></div>
+  </div>
+  <div class="col" style="gap:18px">
+    <div class="card"><div class="card-head"><h2><i data-lucide="zap"></i>Quick Actions</h2></div>
+      <div class="grid g2" style="gap:8px">
+        <a class="btn" href="/new"><i data-lucide="upload"></i>Import Video</a><a class="btn" href="/shorts"><i data-lucide="scissors"></i>Generate Shorts</a>
+        <a class="btn" href="/editor"><i data-lucide="clapperboard"></i>Open Editor</a><a class="btn" href="/trending"><i data-lucide="trending-up"></i>Explore Trends</a>
+        <a class="btn" href="/publish"><i data-lucide="upload-cloud"></i>Create Upload</a><a class="btn" href="/analytics"><i data-lucide="bar-chart-3"></i>View Analytics</a>
+      </div></div>
+    <div class="card"><div class="card-head"><h2><i data-lucide="cpu"></i>Processing Activity</h2><a href="/jobs" class="small">All jobs</a></div><div id="jobs" class="col"></div></div>
+    <div class="card"><div class="card-head"><h2><i data-lucide="lightbulb"></i>Recommended Actions</h2></div><div id="actions" class="list"></div></div>
+    <div class="card"><div class="card-head"><h2><i data-lucide="bell"></i>Notifications</h2></div><div id="notifs" class="list"></div></div>
+  </div>
+</div>
+{% endblock %}

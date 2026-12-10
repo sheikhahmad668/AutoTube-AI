@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head"><div><h1>AI Shorts Creator</h1><p>Analyze a long video's speech, scenes, audio energy and faces, then turn the strongest moments into vertical Shorts.</p></div>
+  <div class="row"><select id="projectSel" style="min-width:260px"></select></div></div>
+<div id="noProject" class="hidden"></div>
+<div id="shortsMain" class="hidden">
+  <div class="grid" style="grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px">
+    <div class="card"><div class="row nowrap" style="align-items:flex-start;gap:16px"><div style="width:220px;flex:none" id="srcThumb"></div><div class="grow" id="srcInfo"></div></div></div>
+    <div class="card"><div class="card-head"><h2><i data-lucide="sliders-horizontal"></i>Analysis Settings</h2></div>
+      <div class="col">
+        <div><div class="small muted mb" style="margin-bottom:6px">Clip length</div><div class="row" id="durChips"></div></div>
+        <div class="grid g3">
+          <label class="field">Custom length (s)<input type="number" id="durCustom" min="10" max="180" step="1"></label>
+          <label class="field">Number of Shorts<input type="number" id="count" min="1" max="30" value="5"></label>
+          <label class="field">Spoken language<select id="lang"><option value="">Auto-detect</option><option value="en">English</option><option value="ur">Urdu</option><option value="hi">Hindi</option><option value="ar">Arabic</option><option value="es">Spanish</option><option value="fr">French</option><option value="de">German</option><option value="pt">Portuguese</option><option value="bn">Bengali</option><option value="tr">Turkish</option><option value="id">Indonesian</option></select></label>
+        </div>
+        <div class="row between"><label class="check"><input type="checkbox" id="retx"> Re-transcribe (ignore saved transcript)</label><button class="btn btn-primary" id="analyzeBtn"><i data-lucide="scan-search"></i>Analyze video</button></div>
+        <div id="analyzeJob"></div>
+      </div></div>
+  </div>
+  <div class="grid mt-l" style="grid-template-columns:minmax(0,1fr) 380px;gap:18px">
+    <div class="card"><div class="card-head"><h2><i data-lucide="scissors"></i>Candidate Shorts</h2>
+      <div class="row"><span class="tag-est">Scores are heuristic estimates</span><button class="btn btn-sm" id="manualBtn"><i data-lucide="plus"></i>Custom range</button></div></div>
+      <div class="row mb" id="bulkBar"><label class="check"><input type="checkbox" id="selAll"> Select all</label><span class="grow"></span>
+        <select id="bulkPreset" style="width:auto"></select><select id="bulkCaption" style="width:auto"></select>
+        <select id="bulkQuality" style="width:auto"><option value="balanced">Balanced</option><option value="fast">Fast</option><option value="high">High</option><option value="max">Maximum</option></select>
+        <button class="btn btn-primary btn-sm" id="genSel"><i data-lucide="wand-2"></i>Generate selected</button></div>
+      <div id="cands" class="grid g-auto"></div></div>
+    <div class="col" style="gap:18px">
+      <div class="card"><div class="card-head"><h2><i data-lucide="brain"></i>Video Insights</h2></div><div id="insights"></div></div>
+      <div class="card"><div class="card-head"><h2><i data-lucide="file-text"></i>Transcript</h2><span id="txMeta" class="small faint"></span></div>
+        <input type="search" id="txSearch" placeholder="Search transcript…"><div id="transcript" class="list mt-s" style="max-height:460px;overflow:auto"></div></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

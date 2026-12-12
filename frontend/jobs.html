@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head"><div><h1>Activity & Job History</h1><p>Every background job with live progress, logs, cancellation and retries — plus an audit trail of important actions.</p></div></div>
+<div class="tabs" id="tabs"><button data-t="jobs" class="on">Jobs</button><button data-t="audit">Audit log</button></div>
+<div id="jobsPane"><div class="row mb"><select id="st" style="width:auto"><option value="">All statuses</option><option value="queued,processing,validating,paused">Active</option><option value="completed">Completed</option><option value="failed">Failed</option><option value="cancelled">Cancelled</option><option value="waiting_approval">Waiting approval</option></select>
+  <select id="ty" style="width:auto"><option value="">All types</option><option>import</option><option>analyze</option><option>render_clip</option><option>enhance</option><option>upload</option><option>workflow</option><option>analytics_sync</option></select><span class="grow"></span><span id="pager" class="row"></span></div>
+  <div class="table-wrap"><table class="t"><thead><tr><th>#</th><th>Type</th><th>Status</th><th style="width:28%">Progress</th><th>Created</th><th>Duration</th><th></th></tr></thead><tbody id="rows"></tbody></table></div></div>
+<div id="auditPane" class="hidden"><div class="table-wrap"><table class="t"><thead><tr><th>Time</th><th>Action</th><th>Target</th><th>Result</th><th>Details</th></tr></thead><tbody id="auditRows"></tbody></table></div></div>
+{% endblock %}

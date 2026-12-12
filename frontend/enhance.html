@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head"><div><h1>AI Video Enhancement</h1><p>Correct color, reduce noise, sharpen, stabilize and master audio with FFmpeg. Originals are never modified — every result is a new file.</p></div></div>
+<div class="split-r">
+  <div class="col" style="gap:18px">
+    <div class="card"><div class="card-head"><h2><i data-lucide="film"></i>Input</h2></div>
+      <div class="seg mb" id="inKind"><button data-k="clip" class="on">Rendered Short</button><button data-k="source">Source video</button></div>
+      <select id="inSel"></select></div>
+    <div class="card"><div class="card-head"><h2><i data-lucide="sliders"></i>Settings</h2></div><div class="col" id="enhForm"></div></div>
+    <div class="card"><div class="row between"><div><div class="small muted">Estimated processing time</div><div id="estimate" class="mt-s"><b>—</b></div></div>
+      <button class="btn btn-primary" id="enhStart"><i data-lucide="sparkles"></i>Enhance</button></div><div id="enhJob" class="mt"></div></div>
+  </div>
+  <div class="col" style="gap:18px">
+    <div class="card"><div class="card-head"><h2><i data-lucide="columns-2"></i>Before / After</h2>
+      <div class="row"><div class="seg" id="cmpMode"><button data-m="split" class="on">Split</button><button data-m="side">Side by side</button></div>
+        <select id="zoom" style="width:auto"><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="3">3×</option></select>
+        <button class="btn btn-sm" id="playBoth"><i data-lucide="play"></i>Play</button></div></div>
+      <div id="compare"></div></div>
+    <div class="card"><div class="card-head"><h2><i data-lucide="history"></i>Enhanced Results</h2></div><div id="results" class="grid g-auto-sm"></div></div>
+  </div>
+</div>
+{% endblock %}

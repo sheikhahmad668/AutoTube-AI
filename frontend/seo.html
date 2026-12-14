@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head"><div><h1>AI SEO Studio</h1><p>Generate accurate titles, descriptions, hashtags and tags from what your video actually says — then review them for relevance and honesty.</p></div><div id="aiStatus"></div></div>
+<div class="split-r">
+  <div class="col" style="gap:18px">
+    <div class="card"><div class="card-head"><h2><i data-lucide="file-video"></i>Source</h2></div>
+      <div class="seg mb" id="srcMode"><button data-m="clip" class="on">From a Short</button><button data-m="text">Paste text</button></div>
+      <div id="srcClip"><select id="clipSel"></select><div id="clipPrev" class="mt-s"></div></div>
+      <div id="srcText" class="hidden col"><label class="field">Topic / working title<input type="text" id="topic"></label><label class="field">Transcript or description<textarea id="text" rows="7"></textarea></label></div>
+    </div>
+    <div class="card"><div class="card-head"><h2><i data-lucide="settings-2"></i>Options</h2></div><div class="col">
+      <label class="field">Language<select id="lang"><option value="en">English</option><option value="ur">Urdu</option><option value="hi">Hindi</option><option value="ar">Arabic</option><option value="es">Spanish</option><option value="fr">French</option><option value="de">German</option><option value="pt">Portuguese</option><option value="bn">Bengali</option><option value="tr">Turkish</option><option value="id">Indonesian</option></select></label>
+      <div><div class="small muted" style="margin-bottom:6px">Title styles</div><div class="row" id="styles"></div></div>
+      <label class="field">Channel branding line<input type="text" id="branding" placeholder="e.g. New Shorts every Tuesday on Elex Tech"></label>
+      <label class="field">Links to include<textarea id="links" rows="2" placeholder="https://…"></textarea></label>
+      <label class="field">Original long-form video URL<input type="url" id="origUrl" placeholder="https://youtu.be/…"></label>
+      <button class="btn btn-primary" id="genBtn"><i data-lucide="wand-2"></i>Generate metadata</button></div></div>
+  </div>
+  <div class="col" style="gap:18px" id="outCol">
+    <div class="card" id="outCard"></div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-head"><div><h1>Upload & Publish</h1><p>Publish rendered Shorts to your channel through the official YouTube API with resumable uploads, verification and safe scheduling.</p></div></div>
+<div class="split-r">
+  <div class="card" id="formCard"></div>
+  <div class="col" style="gap:18px">
+    <div class="card"><div class="card-head"><h2><i data-lucide="list-video"></i>Uploads</h2><div class="seg" id="upFilter"><button data-f="" class="on">All</button><button data-f="queued,uploading,processing">Active</button><button data-f="scheduled">Scheduled</button><button data-f="draft,awaiting_approval">Drafts</button><button data-f="failed,cancelled">Failed</button></div></div>
+      <div id="uploads" class="col"></div></div>
+  </div>
+</div>
+{% endblock %}

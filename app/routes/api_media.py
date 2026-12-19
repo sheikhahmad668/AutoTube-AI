@@ -159,6 +159,9 @@ def generate_shorts():
     preset = d.get("preset")
     if preset and preset not in render.EDIT_PRESETS:
         raise ApiError("Unknown editing preset.", 422)
+    reframe = d.get("reframe")
+    if reframe and reframe not in render.FRAMING:
+        raise ApiError("Unknown framing option.", 422)
     jobs = []
     for cid in ids:
         c = _clip(cid)
@@ -166,6 +169,9 @@ def generate_shorts():
             continue
         if preset:
             c.edit_spec = render.apply_preset(c.edit_spec or render.default_spec(c), preset)
+        # explicit choice wins; clips never opened in the editor follow the current default framing
+        if reframe or not c.edited:
+            c.edit_spec = {**(c.edit_spec or render.default_spec(c)), "reframe": reframe or render.default_reframe()}
         if d.get("caption_style"):
             c.edit_spec = {**c.edit_spec, "captions": {**c.edit_spec["captions"], "style": d["caption_style"]}}
         if d.get("quality"):
@@ -189,6 +195,7 @@ def presets():
     return ok({"edit_presets": [{"key": k, "label": v["label"], "desc": v["desc"]} for k, v in render.EDIT_PRESETS.items()],
                "caption_styles": [{"key": k, "label": v["label"], "mode": v["mode"]} for k, v in cap.CAPTION_STYLES.items()],
                "grades": list(render.GRADES.keys()),
+               "framings": [{"key": k, "label": v, "full_frame": k in render.FULL_FRAME_MODES} for k, v in render.FRAMING.items()],
                "enhancement_presets": [{"key": k, **v} for k, v in render.ENH_PRESETS.items()]})
 
 
@@ -207,6 +214,8 @@ def editor_clip(cid):
         raise ApiError("Enhanced exports can't be edited — open the original Short instead.", 409)
     src = c.source
     spec = c.edit_spec or render.default_spec(c)
+    if not c.edited:  # untouched clips follow the current default framing
+        spec = {**spec, "reframe": render.default_reframe()}
     t = tr.load(src.transcript_path) if src.transcript_path else None
     a = an.load(src.analysis_path) if src.analysis_path else {}
     a = a or {}

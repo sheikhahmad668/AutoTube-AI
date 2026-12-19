@@ -543,6 +543,9 @@ def library_batch():
             c.folder = (data.get("folder") or "").strip()[:120] or None
         elif action == "render":
             if c.kind == "short":
+                if not c.edited and c.edit_spec:  # untouched clips follow the current default framing
+                    from ..services.render import default_reframe
+                    c.edit_spec = {**c.edit_spec, "reframe": default_reframe()}
                 job, _ = enqueue("render_clip", {"clip_id": c.id}, project_id=c.project_id, clip_id=c.id, dedupe_key=f"render:{c.id}")
                 c.status = "queued" if c.status != "ready" else c.status
                 done.append(job.id)
@@ -657,6 +660,10 @@ def put_settings():
                 raise ApiError(f"Unknown time zone '{v}'.", 422)
         if k == "max_concurrent_jobs":
             v = max(1, min(8, v))
+        if k == "default_reframe":
+            from ..services.render import FRAMING
+            if v not in FRAMING:
+                raise ApiError(f"Unknown framing '{v}'.", 422)
         if k == "export_folder" and v and not os.path.isdir(v):
             raise ApiError("Export folder does not exist on this computer.", 422)
         set_setting(k, v)

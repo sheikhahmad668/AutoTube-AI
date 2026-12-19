@@ -231,6 +231,9 @@
     if (!projects.length) { $("#noProject").classList.remove("hidden"); $("#noProject").innerHTML = `<div class="card">${E.empty("folder-plus", "No projects yet", "Import a long video first.", '<a class="btn btn-primary" href="/new">Import video</a>')}</div>`; E.icons(); sel.classList.add("hidden"); return; }
     sel.innerHTML = projects.map((p) => `<option value="${p.id}">${h(p.name)}</option>`).join("");
     const pre = E.qs("project"); if (pre && projects.find((p) => p.id == pre)) sel.value = pre;
+    const S = await E.get("/api/settings").then((r) => r.settings).catch(() => ({}));
+    const defFraming = S.default_reframe || "blur";
+    $("#bulkFraming").innerHTML = (P.framings || []).map((f) => `<option value="${f.key}" ${f.key === defFraming ? "selected" : ""}>${h(f.label)}</option>`).join("");
     $("#bulkPreset").innerHTML = P.edit_presets.map((p) => `<option value="${p.key}">${h(p.label)}</option>`).join("");
     $("#bulkCaption").innerHTML = P.caption_styles.map((p) => `<option value="${p.key}">${h(p.label)}</option>`).join("");
     let dur = 45;
@@ -306,7 +309,7 @@
     $("#selAll").onchange = (e) => { state.selected = new Set(e.target.checked ? state.clips.map((c) => c.id) : []); loadClips(); };
     $("#genSel").onclick = () => E.busy($("#genSel"), async () => {
       const ids = [...state.selected]; if (!ids.length) return E.toast("Select one or more clips first.", "warning");
-      const r = await E.post("/api/shorts/generate", { clip_ids: ids, preset: $("#bulkPreset").value, caption_style: $("#bulkCaption").value, quality: $("#bulkQuality").value });
+      const r = await E.post("/api/shorts/generate", { clip_ids: ids, reframe: $("#bulkFraming").value || undefined, preset: $("#bulkPreset").value, caption_style: $("#bulkCaption").value, quality: $("#bulkQuality").value });
       E.toast(`${r.jobs.length} render job(s) started — ${$("#bulkPreset").selectedOptions[0].text}`, "success"); state.selected.clear(); loadClips();
     });
     $("#manualBtn").onclick = () => {
@@ -472,7 +475,8 @@
       if (t === "props") {
         R.innerHTML = `<div class="grid g2"><label class="field">Start (s)<input type="number" id="inS" step="0.1" value="${spec.start.toFixed(2)}"></label><label class="field">End (s)<input type="number" id="outS" step="0.1" value="${spec.end.toFixed(2)}"></label></div>
           ${rng("speed", "Speed", spec.speed, 0.5, 2, 0.05)}
-          <label class="field">Framing<select id="reframe">${E.options([["face", D.faces_available ? "Face tracking (smooth pan)" : "Face tracking (unavailable → centre)"], ["center", "Centre crop"], ["blur", "Blurred background"], ["fit", "Fit with black bars"]], spec.reframe)}</select></label>
+          <label class="field">Framing<select id="reframe">${E.options([["blur", "Full video + blurred background (no crop)"], ["fit", "Full video + black bars (no crop)"], ["face", D.faces_available ? "Face tracking crop (cuts the sides)" : "Face tracking crop (unavailable → centre)"], ["center", "Centre crop (cuts the sides)"]], spec.reframe)}</select></label>
+          <p class="small faint" id="frameHint"></p>
           <div class="grid g2"><label class="field">Resolution<select id="res">${E.options([["1080x1920", "1080×1920"], ["2160x3840", "2160×3840 (4K)"], ["720x1280", "720×1280"]], spec.resolution)}</select></label>
           <label class="field">Quality<select id="qual">${E.options([["fast", "Fast"], ["balanced", "Balanced"], ["high", "High"], ["max", "Maximum"]], spec.quality)}</select></label></div>
           <div class="divider"></div><b class="small">Color</b>
@@ -481,7 +485,9 @@
         const num = (id, k) => ($("#" + id).onchange = (e) => { let x = +e.target.value; x = Math.max(0, Math.min(src.duration, x)); spec[k] = x; if (spec.end <= spec.start + 1) { E.toast("Clip must be at least 1 second.", "warning"); } commit(); drawTimeline(); updateTimes(); });
         num("inS", "start"); num("outS", "end");
         bindRange("speed", (x) => (spec.speed = x));
-        $("#reframe").onchange = (e) => { spec.reframe = e.target.value; commit(); updatePreview(); };
+        const frameHint = () => { const full = ["blur", "fit"].includes(spec.reframe); $("#frameHint").textContent = full ? `The whole video stays visible${spec.effects.zoom !== "none" ? "; zoom effects are skipped so nothing gets cut off" : ""}.` : "Fills the screen by cutting off the left and right sides of the video."; };
+        frameHint();
+        $("#reframe").onchange = (e) => { spec.reframe = e.target.value; commit(); updatePreview(); frameHint(); };
         $("#res").onchange = (e) => { spec.resolution = e.target.value; commit(); }; $("#qual").onchange = (e) => { spec.quality = e.target.value; commit(); };
         $("#grade").onchange = (e) => { spec.color.grade = e.target.value; commit(); updatePreview(); };
         bindRange("bri", (x) => (spec.color.brightness = x)); bindRange("con", (x) => (spec.color.contrast = x)); bindRange("sat", (x) => (spec.color.saturation = x)); bindRange("gam", (x) => (spec.color.gamma = x));

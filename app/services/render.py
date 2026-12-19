@@ -16,8 +16,24 @@ from . import media
 from .transcription import load as load_transcript
 from .transcription import words_in_range
 
+# How a landscape video is placed in the 9:16 frame.
+# "blur" and "fit" keep the WHOLE picture (nothing is cut off); "face" and "center" crop the sides.
+FRAMING = {
+    "blur": "Full video + blurred background (no crop)",
+    "fit": "Full video + black bars (no crop)",
+    "face": "Face tracking crop (cuts the sides)",
+    "center": "Centre crop (cuts the sides)",
+}
+FULL_FRAME_MODES = ("blur", "fit")
+
+
+def default_reframe():
+    mode = get_setting("default_reframe")
+    return mode if mode in FRAMING else "blur"
+
+
 EDIT_PRESETS = {
-    "viral_podcast": {"label": "Viral Podcast", "desc": "Face-tracked crop, punch-in zooms every few seconds, bold highlighted captions, jump-cut silences, vivid color, loud and clean voice.",
+    "viral_podcast": {"label": "Viral Podcast", "desc": "Punch-in zooms every few seconds, bold highlighted captions, jump-cut silences, vivid color, loud and clean voice.",
                       "caption_style": "bold_viral", "zoom": "punch_in", "grade": "vivid", "sharpen": 0.4, "remove_silence": True, "fade": 0.12, "vignette": False, "speed": 1.0, "denoise_audio": True},
     "cinematic": {"label": "Cinematic Storytelling", "desc": "Slow push-in, teal-orange grade, vignette, elegant subtitles, longer fades and natural pauses kept.",
                   "caption_style": "cinematic", "zoom": "slow_push", "grade": "cinematic", "sharpen": 0.2, "remove_silence": False, "fade": 0.5, "vignette": True, "speed": 1.0, "denoise_audio": False},
@@ -25,8 +41,8 @@ EDIT_PRESETS = {
                      "caption_style": "word_pop", "zoom": "slow_push", "grade": "warm", "sharpen": 0.3, "remove_silence": True, "fade": 0.3, "vignette": True, "speed": 1.0, "denoise_audio": True},
     "educational": {"label": "Educational", "desc": "Clean color, no distracting zoom, karaoke captions for readability, silences tightened.",
                     "caption_style": "karaoke", "zoom": "none", "grade": "clean", "sharpen": 0.3, "remove_silence": True, "fade": 0.2, "vignette": False, "speed": 1.0, "denoise_audio": True},
-    "gaming": {"label": "Gaming Highlights", "desc": "Center crop keeps gameplay, punch-in emphasis, vivid color, neon captions; game audio pauses kept.",
-               "caption_style": "neon_accent", "zoom": "punch_in", "grade": "vivid", "sharpen": 0.5, "remove_silence": False, "fade": 0.1, "vignette": False, "speed": 1.0, "denoise_audio": False, "reframe": "center"},
+    "gaming": {"label": "Gaming Highlights", "desc": "Whole gameplay frame kept, punch-in emphasis, vivid color, neon captions; game audio pauses kept.",
+               "caption_style": "neon_accent", "zoom": "punch_in", "grade": "vivid", "sharpen": 0.5, "remove_silence": False, "fade": 0.1, "vignette": False, "speed": 1.0, "denoise_audio": False},
     "comedy": {"label": "Comedy", "desc": "Fast pacing with jump cuts, punch-ins on beats, pop captions.",
                "caption_style": "word_pop", "zoom": "punch_in", "grade": "vivid", "sharpen": 0.3, "remove_silence": True, "fade": 0.1, "vignette": False, "speed": 1.0, "denoise_audio": True},
     "business": {"label": "Business & Finance", "desc": "Cool, credible grade, subtle push, corporate boxed captions.",
@@ -39,7 +55,7 @@ EDIT_PRESETS = {
                 "caption_style": "minimal_white", "zoom": "none", "grade": "clean", "sharpen": 0.0, "remove_silence": False, "fade": 0.15, "vignette": False, "speed": 1.0, "denoise_audio": False},
     "fast_action": {"label": "Fast-Paced Action", "desc": "10% speed-up, jump cuts, punch-ins, vivid grade, bold captions.",
                     "caption_style": "bold_viral", "zoom": "punch_in", "grade": "vivid", "sharpen": 0.5, "remove_silence": True, "fade": 0.08, "vignette": False, "speed": 1.1, "denoise_audio": True},
-    "interview": {"label": "Social Media Interview", "desc": "Face-tracked framing of the speaker, warm grade, highlight-box captions, tightened pauses.",
+    "interview": {"label": "Social Media Interview", "desc": "Speaker-focused edit, warm grade, highlight-box captions, tightened pauses.",
                   "caption_style": "podcast_highlight", "zoom": "none", "grade": "warm", "sharpen": 0.3, "remove_silence": True, "fade": 0.2, "vignette": False, "speed": 1.0, "denoise_audio": True},
 }
 
@@ -61,7 +77,7 @@ def default_spec(clip, preset_key=None, overrides=None):
     p = EDIT_PRESETS[preset_key]
     spec = {
         "preset": preset_key, "start": clip.start, "end": clip.end, "speed": p["speed"],
-        "reframe": p.get("reframe", "face"), "resolution": get_setting("default_resolution") or "1080x1920",
+        "reframe": p.get("reframe") or default_reframe(), "resolution": get_setting("default_resolution") or "1080x1920",
         "fps": int(get_setting("default_fps") or 30), "quality": get_setting("default_quality") or "balanced",
         "captions": {"enabled": True, "style": p["caption_style"], "position": "auto", "font_scale": 1.0,
                      "highlight": None, "overrides": None},
@@ -82,7 +98,7 @@ def apply_preset(spec, preset_key):
     spec = copy.deepcopy(spec)
     spec["preset"] = preset_key
     spec["speed"] = p["speed"]
-    spec["reframe"] = p.get("reframe", spec.get("reframe", "face"))
+    spec["reframe"] = p.get("reframe") or spec.get("reframe") or default_reframe()
     spec["captions"]["style"] = p["caption_style"]
     spec["color"]["grade"] = p["grade"]
     spec["effects"].update({"zoom": p["zoom"], "vignette": p["vignette"], "sharpen": p["sharpen"]})
@@ -154,21 +170,36 @@ def _face_crop_expr(track, W, cw, dur):
 
 def build_filters(spec, src_w, src_h, track, keep_rel, out_dur, has_audio, ass_name=None, music=False, fps=30):
     OW, OH = [int(v) for v in spec["resolution"].split("x")]
-    vf, mode = [f"fps={fps}"], spec.get("reframe", "face")
-    graph = []
+    mode = spec.get("reframe") if spec.get("reframe") in FRAMING else "blur"
+    vf, graph = [f"fps={fps}"], []
     target_ratio = OW / OH
     src_ratio = src_w / max(1, src_h)
+    eff = spec["effects"]
+    detail = []  # denoise + sharpen (applied to the picture only, not the blurred background)
+    if float(eff.get("denoise") or 0) > 0:
+        d = min(1.0, float(eff["denoise"]))
+        detail.append(f"hqdn3d={2 * d:.2f}:{2 * d:.2f}:{6 * d:.2f}:{6 * d:.2f}")
+    if float(eff.get("sharpen") or 0) > 0:
+        detail.append(f"unsharp=5:5:{min(1.2, float(eff['sharpen'])):.2f}:5:5:0")
+    cut = []
+    if keep_rel:
+        sel = "+".join(f"between(t,{s:.3f},{e:.3f})" for s, e in keep_rel)
+        cut.append(f"select='{sel}',setpts=N/({fps}*TB)")
+    fit = f"scale={OW}:{OH}:force_original_aspect_ratio=decrease:force_divisible_by=2:flags=lanczos"
     if mode == "blur":
-        graph.append(f"[0:v]fps={fps},split[bgsrc][fgsrc]")
-        graph.append(f"[bgsrc]scale={OW}:{OH}:force_original_aspect_ratio=increase,crop={OW}:{OH},boxblur=24:2,eq=brightness=-0.08[bg]")
-        graph.append(f"[fgsrc]scale={OW}:{OH}:force_original_aspect_ratio=decrease[fg]")
+        # Full screen Short without cropping: the WHOLE video is scaled to the frame width and placed
+        # in the middle; a blurred, zoomed copy of the same video fills the rest of the 9:16 screen.
+        bw, bh = _even(OW / 4), _even(OH / 4)  # blur at quarter size: same look, far less CPU
+        graph.append(f"[0:v]{','.join([f'fps={fps}'] + cut)},split[bgsrc][fgsrc]")
+        graph.append(f"[bgsrc]scale={bw}:{bh}:force_original_aspect_ratio=increase,crop={bw}:{bh},"
+                     f"boxblur=10:3,scale={OW}:{OH},setsar=1,eq=brightness=-0.1:saturation=1.1[bg]")
+        graph.append(f"[fgsrc]{','.join([fit, 'setsar=1'] + detail)}[fg]")
         graph.append("[bg][fg]overlay=(W-w)/2:(H-h)/2[base]")
-        vf = []
-        base_label = "[base]"
+        vf, base_label = [], "[base]"
     else:
         base_label = "[0:v]"
         if mode == "fit":
-            vf.append(f"scale={OW}:{OH}:force_original_aspect_ratio=decrease,pad={OW}:{OH}:(ow-iw)/2:(oh-ih)/2:black")
+            vf.append(f"{fit},pad={OW}:{OH}:(ow-iw)/2:(oh-ih)/2:black,setsar=1")
         elif src_ratio > target_ratio + 0.01:
             cw = _even(src_h * target_ratio)
             xexpr = _face_crop_expr(track, src_w, cw, out_dur) if mode == "face" else None
@@ -177,10 +208,9 @@ def build_filters(spec, src_w, src_h, track, keep_rel, out_dur, has_audio, ass_n
             vf.append(f"scale={OW}:{OH}:flags=lanczos")
         else:
             vf.append(f"scale={OW}:{OH}:force_original_aspect_ratio=increase:flags=lanczos,crop={OW}:{OH}")
-    if keep_rel:
-        sel = "+".join(f"between(t,{s:.3f},{e:.3f})" for s, e in keep_rel)
-        vf.append(f"select='{sel}',setpts=N/({fps}*TB)")
-    zoom = spec["effects"].get("zoom", "none")
+        vf += cut
+    # Zoom always crops the edges, so it is only used with the crop framings.
+    zoom = "none" if mode in FULL_FRAME_MODES else eff.get("zoom", "none")
     if zoom != "none":
         if zoom == "slow_push":
             z = f"(1+0.08*min(t/{max(out_dur, 1):.2f},1))"
@@ -193,12 +223,8 @@ def build_filters(spec, src_w, src_h, track, keep_rel, out_dur, has_audio, ass_n
     if (b, ct, sa, g) != (0, 1, 1, 1):
         vf.append(f"eq=brightness={b}:contrast={ct}:saturation={sa}:gamma={g}")
     vf += GRADES.get(c.get("grade", "clean"), [])
-    eff = spec["effects"]
-    if float(eff.get("denoise") or 0) > 0:
-        d = min(1.0, float(eff["denoise"]))
-        vf.append(f"hqdn3d={2 * d:.2f}:{2 * d:.2f}:{6 * d:.2f}:{6 * d:.2f}")
-    if float(eff.get("sharpen") or 0) > 0:
-        vf.append(f"unsharp=5:5:{min(1.2, float(eff['sharpen'])):.2f}:5:5:0")
+    if mode != "blur":
+        vf += detail
     if eff.get("vignette"):
         vf.append("vignette=PI/5")
     speed = float(spec.get("speed", 1))
@@ -297,6 +323,13 @@ def render_clip(clip, spec, ctx=None, preview=False, pct=(5, 95)):
         log("Face tracking unavailable (OpenCV not installed or video not analyzed) — using centre crop.")
     transcript = load_transcript(src.transcript_path) if src.transcript_path else None
     OW, OH = [int(v) for v in spec["resolution"].split("x")]
+    full_frame = (spec.get("reframe") if spec.get("reframe") in FRAMING else "blur") in FULL_FRAME_MODES
+    if full_frame:
+        log("Framing: full video, nothing cropped" + (" (blurred background fills the 9:16 screen)" if spec.get("reframe") != "fit" else ""))
+        if (spec.get("effects") or {}).get("zoom", "none") != "none":
+            log("Zoom effect skipped: zooming would cut off the edges of the full video.")
+    # height the full video takes up inside the 9:16 frame (empty bands above/below hold captions)
+    fg_h = OH if not full_frame else min(OH, OW * (src.height or OH) / max(1, src.width or OW))
     tmp = tempfile.mkdtemp(prefix="elex_render_", dir=str(storage("temporary")))
     try:
         ass_name = None
@@ -318,13 +351,17 @@ def render_clip(clip, spec, ctx=None, preview=False, pct=(5, 95)):
                 log("Your FFmpeg build has no libass ('ass' filter); captions exported as SRT/VTT only.")
             else:
                 position = capspec.get("position") or "auto"
-                if position == "auto":
+                if position == "auto" and fg_h < OH * 0.8:
+                    position = "lower"  # full video sits in the middle: captions go in the band below it
+                elif position == "auto":
                     faces = (a.get("visual") or {}).get("faces") or []
                     ys = [f[0][1] for f in faces[int(start):int(end) + 1] if f]
                     position = "upper" if ys and sum(ys) / len(ys) > 0.62 else "lower"
                 ass = cap.to_ass(cue_list, capspec.get("style") or "bold_viral", position,
                                  capspec.get("font_scale", 1.0), capspec.get("highlight"), hook_text,
-                                 width=OW, height=OH)
+                                 # caption sizes are designed for a 1080-wide canvas; libass scales
+                                 # them to the real output, so 720p and 4K keep the same layout
+                                 width=1080, height=round(1080 * OH / OW))
                 with open(os.path.join(tmp, "cap.ass"), "w", encoding="utf-8") as fh:
                     fh.write(ass)
                 ass_name = "cap.ass"

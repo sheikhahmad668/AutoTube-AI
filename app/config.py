@@ -90,6 +90,7 @@ DEFAULT_SETTINGS = {
     # Video processing
     "default_resolution": "1080x1920",
     "default_fps": 30,
+    "default_reframe": "blur",     # blur | fit (whole video, no crop) | face | center (crop)
     "output_format": "mp4",
     "hw_encoder": "none",          # none | nvenc | qsv | amf
     "max_concurrent_jobs": 2,

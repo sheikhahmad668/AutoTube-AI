@@ -2,6 +2,18 @@
 
 AutoTube AI is an AI-powered web application that converts long videos into Shorts, automates editing and publishing, and provides YouTube channel analytics.
 
+## Demo
+
+- Demo video (about 3 minutes): [demo_video/ELEX_Automation_Demo_small.mp4](demo_video/ELEX_Automation_Demo_small.mp4)
+
+| Dashboard | New project | Shorts |
+|---|---|---|
+| ![Dashboard](presentation_screenshots/dashboard.png) | ![New project](presentation_screenshots/new.png) | ![Shorts](presentation_screenshots/shorts.png) |
+| **Editor** | **Publish** | **Analytics** |
+| ![Editor](presentation_screenshots/editor.png) | ![Publish](presentation_screenshots/publish.png) | ![Analytics](presentation_screenshots/analytics.png) |
+
+More screenshots are in [presentation_screenshots/](presentation_screenshots/).
+
 
 ELEX turns your long videos into vertical YouTube Shorts and runs the whole pipeline from one dashboard:
 
